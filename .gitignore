@@ -1,0 +1,25 @@
+# secrets
+.env
+.env.*
+*.pem
+*.key
+# model weights & large artifacts
+*.safetensors
+*.ckpt
+*.bin
+*.pth
+*.onnx
+models/
+weights/
+spikes/**/outputs/
+# python / node
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+dist/
+build/
+# os
+.DS_Store
+# local claude settings
+.claude/settings.local.json

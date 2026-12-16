@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(git push:*)",
+      "Bash(aws * create*)",
+      "Bash(aws * delete*)",
+      "Bash(aws * put*)",
+      "Bash(aws * update*)",
+      "Bash(cdk deploy:*)",
+      "Bash(sam deploy:*)",
+      "Bash(terraform apply:*)",
+      "Bash(terraform destroy:*)",
+      "Bash(rm -rf /*)"
+    ],
+    "ask": [
+      "Bash(aws:*)",
+      "Bash(docker push:*)",
+      "Bash(huggingface-cli upload:*)",
+      "Bash(hf upload:*)",
+      "Bash(gh release:*)",
+      "Bash(pip install:*)",
+      "Bash(npm install:*)"
+    ]
+  }
+}
