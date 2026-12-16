@@ -20,5 +20,8 @@ Rules: no living-artist names, no brand names, no people/faces/text/animals/obje
 | textile | Textile | Woven/knit abstract pattern texture | palette, weave |
 | iridescent | Iridescent | Oil-slick / holographic gradients | hue range, ripple |
 
+Styles are fixed **templates** (OQ-17): changing a template's prompt/vocabulary is an engine change
+(new ENGINE_VERSION). Their grid thumbnails are pre-rendered static images, not rendered per user.
+
 v1 target: pick 8 after the spike's quality grid. Each grid tile shows the style rendered from fixed demo
 hashes (e.g. SHA-256 of "hashprint demo 1".."4").

@@ -6,12 +6,12 @@ Agents pick only tasks assigned to their role, set status to `doing`, and hand o
 ## Phase 1 — Design
 | ID | Task | Owner | Depends | Status | Refs |
 |---|---|---|---|---|---|
-| T-01 | Spike S-1: benchmark candidate generators + upscalers on CPU in Docker (x86_64 and arm64, plus a 2-vCPU limit to mimic HF free tier): time, peak RAM, image size, quality grid | ml-engineer | — | todo | model-selection.md |
+| T-01 | Spike S-1: benchmark candidate generators + upscalers on CPU in Docker (x86_64 and arm64, plus a 2-vCPU limit to mimic HF free tier): time for base render (preview) and upscale (final) separately, peak RAM, image size, quality grid | ml-engineer | — | todo | model-selection.md |
 | T-02 | Determinism probe: same seed across 10 runs, container restarts, ≥2 CPUs per arch, Mac Docker arm64 vs emulated x86 | ml-engineer | T-01 | todo | determinism.md |
 | T-03 | ADR-0005 generator & upscaler (license must suit an OSS tool anyone runs) | architect | T-01, T-02 | todo | |
 | T-04 | ADR-0006 stack: language, local server framework, Docker image layout, compose file, weights cache | architect | — | todo | system-overview.md |
 | T-05 | Finalize hashing-spec hp1 + test-vector plan | architect | — | todo | hashing-spec.md |
-| T-06 | UI spec v1: hi-fi static mock of local page + demo-site variant (in spikes/ui-mock/) | ui-designer | — | todo | ui-spec.md |
+| T-06 | UI spec v1: hi-fi static mock of local page + demo-site variant (in spikes/ui-mock/) | ui-designer | — | review | ui-spec.md, reviews/T-06-handoff.md |
 | T-07 | Style prompt templates + vocab slots for 12 candidates; pick 8 from S-1 grid | ml-engineer + ui-designer | T-01 | todo | styles.md |
 | T-08 | Print layout spec: strip typography, open-licensed font, sheet sizes | ui-designer | — | todo | ADR-0004 |
 | T-09 | Verify $0 cost plan: GitHub Pages/Actions/GHCR/HF Spaces free-tier limits, donation platform fees; update cost model | project-manager | — | todo | cost-model.md |

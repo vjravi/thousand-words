@@ -7,7 +7,8 @@ IDs are referenced by tasks, tests, and reviews.
 - **FR-2** Message is normalized and hashed per `architecture/hashing-spec.md`.
 - **FR-3** User selects one abstract style from a grid (initial target: 8–12 styles).
 - **FR-4** Confirmation step shows normalized message, hash, style, and a "different message ⇒ different image" warning.
-- **FR-5** Low-res preview of the user's own image (diffusion stage only, no upscale).
+- **FR-5** Preview = one diffusion render of the chosen style at native resolution (the base image), cached by render_key.
+  The final print reuses that base (upscale + layout only). Style grid thumbnails are pre-rendered templates.
 - **FR-6** Print output: square art at 300 dpi, 8×8" art on an 8×10" sheet and 10×10" art on a 10×12" sheet,
   with a bottom margin strip containing: full SHA-256 hex, style id, engine version.
 - **FR-7** Deliverables: print file(s) (PNG with 300 dpi metadata and/or PDF — architect to decide), plus screen preview.

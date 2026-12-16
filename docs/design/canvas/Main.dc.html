@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thousand Words</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFBF9}
+a{color:#3B3FD8}a:hover{color:#23268F}
+textarea:focus,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3B3FD8;outline-offset:2px}
+html{scroll-behavior:smooth}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #15172B; background: #FBFBF9; min-height: 100%">
+
+<header style="background: #15172B; color: #FFFFFF; overflow: hidden">
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 0.02em">THOUSAND WORDS</div>
+<nav aria-label="Main" style="display: flex; gap: 24px; flex-wrap: wrap; font-size: 15px; align-items: center">
+<a href="#how" style="color: #D9DAF5; text-decoration: none">How it works</a>
+<a href="#write" style="color: #D9DAF5; text-decoration: none">Make one</a>
+<a href="#styles" style="color: #D9DAF5; text-decoration: none">Styles</a>
+<a href="#run" style="color: #D9DAF5; text-decoration: none">Run it yourself</a>
+<a href="#support" style="color: #FFFFFF; text-decoration: none; border: 1px solid #5B5FE0; border-radius: 999px; padding: 6px 14px">Support</a>
+</nav>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 80px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A9ACE8; letter-spacing: 0.08em">SHA-256 → ABSTRACT ART → 300 DPI PRINT</p>
+<h1 style="margin: 0 0 20px; font-family: 'Space Grotesk', sans-serif; font-size: 76px; line-height: 0.98; letter-spacing: -0.03em; font-weight: 700">Thousand<br>Words</h1>
+<p style="margin: 0 0 32px; font-size: 20px; line-height: 1.5; color: #D9DAF5; max-width: 30em">Write a message for someone. Its fingerprint paints a picture no other message can make. Change one character, and the picture changes completely.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="#write" style="background: #F0643C; color: #15172B; font-weight: 600; text-decoration: none; padding: 14px 24px; border-radius: 10px">Write your message</a>
+<a href="#run" style="color: #FFFFFF; font-weight: 500; text-decoration: none; padding: 14px 24px; border-radius: 10px; border: 1px solid #3D4070; font-family: 'JetBrains Mono', monospace; font-size: 15px">docker compose up</a>
+</div>
+<p style="margin: 28px 0 0; font-size: 14px; color: #A9ACE8">The prints on the right are drawn from the message below. Edit it and watch them change.</p>
+</div>
+<div style="flex: 0 1 400px; min-width: 0; margin: 0 auto; width: 100%">
+<div style="position: relative; padding: 28px 36px">
+<div style="position: absolute; top: 28px; left: 36px; right: 36px; background: #FFFFFF; padding: 14px 14px 40px; border-radius: 3px; transform: rotate(-7deg) translate(-26px, 10px); box-shadow: 0 20px 40px rgba(0,0,0,0.35); opacity: 0.9">
+<svg viewBox="0 0 80 100" style="display: block; width: 100%" aria-hidden="true"><rect width="80" height="100" fill="{{ back1.bg }}"></rect><g><sc-for list="{{ back1.shapes }}" as="s" hint-placeholder-count="0"><path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" opacity="{{ s.op }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for></g></svg>
+</div>
+<div style="position: absolute; top: 28px; left: 36px; right: 36px; background: #FFFFFF; padding: 14px 14px 40px; border-radius: 3px; transform: rotate(6deg) translate(28px, 6px); box-shadow: 0 20px 40px rgba(0,0,0,0.35); opacity: 0.95">
+<svg viewBox="0 0 80 100" style="display: block; width: 100%" aria-hidden="true"><rect width="80" height="100" fill="{{ back2.bg }}"></rect><g><sc-for list="{{ back2.shapes }}" as="s" hint-placeholder-count="0"><path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" opacity="{{ s.op }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for></g></svg>
+</div>
+<div style="position: relative; background: #FFFFFF; padding: 14px 14px 0; border-radius: 3px; transform: rotate(1.5deg); box-shadow: 0 30px 60px rgba(0,0,0,0.45)">
+<svg viewBox="0 0 80 100" style="display: block; width: 100%" role="img" aria-label="{{ sel.name }} print made from your message"><rect width="80" height="100" fill="{{ sel.art.bg }}"></rect><g><sc-for list="{{ sel.art.shapes }}" as="s" hint-placeholder-count="0"><path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" opacity="{{ s.op }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for></g></svg>
+<div style="padding: 12px 2px 14px; font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.6; color: #5B5E72">{{ hashLine1 }}<br>{{ hashLine2 }}<br>{{ sel.id }} · engine 1.0 · hp1</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+
+<section id="how" style="background: #EEEDF8; border-bottom: 1px solid #E0DFF0">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px">
+<div style="display: flex; gap: 16px; align-items: flex-start">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3B3FD8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13 7l4 4"></path></svg>
+<div><h3 style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 20px">You write</h3><p style="margin: 0; color: #4A4D63; line-height: 1.55">A note, a vow, an inside joke. It stays in your browser. Nothing is uploaded.</p></div>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-start">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3B3FD8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"></path></svg>
+<div><h3 style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 20px">SHA-256 fingerprints it</h3><p style="margin: 0; color: #4A4D63; line-height: 1.55">256 bits that only this exact message produces. The art engine uses them as its only source of randomness.</p></div>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-start">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#3B3FD8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="4" y="3" width="16" height="18" rx="1"></rect><path d="M7 15c3-4 6 2 10-3"></path><circle cx="9" cy="8" r="2"></circle></svg>
+<div><h3 style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 20px">The same picture, every time</h3><p style="margin: 0; color: #4A4D63; line-height: 1.55">The same message and style always give the same print. The fingerprint is printed on it, so anyone can check.</p></div>
+</div>
+</div>
+</section>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 32px; display: flex; flex-direction: column; gap: 80px">
+
+<section id="write" style="display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 0 1 260px">
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; color: #3B3FD8; font-size: 14px">01</p>
+<h2 style="margin: 0 0 12px; font-family: 'Space Grotesk', sans-serif; font-size: 36px; letter-spacing: -0.02em">Write your message</h2>
+<p style="margin: 0; color: #5B5E72; line-height: 1.6">Every letter, space and line break counts. Your message never leaves this device. Only its fingerprint is used.</p>
+</div>
+<div style="flex: 999 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E6E4DE; border-radius: 16px; padding: 24px">
+<label for="msg" style="display: block; font-weight: 600; margin-bottom: 8px">Your message</label>
+<textarea id="msg" rows="5" maxlength="1000" spellcheck="false" autocomplete="off" value="{{ msg }}" onChange="{{ onMsg }}" style="width: 100%; box-sizing: border-box; font: 18px/1.6 Inter, sans-serif; color: #15172B; border: 1px solid #CFCDC6; border-radius: 10px; padding: 14px; resize: vertical; background: #FBFBF9"></textarea>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 8px 0 20px; font-size: 14px; color: #5B5E72"><span>{{ count }} / 1000</span><span>Spell check is off, so no text is sent to a spelling service</span></div>
+<div style="background: #15172B; color: #FFFFFF; border-radius: 12px; padding: 16px 18px">
+<div style="font-size: 13px; color: #A9ACE8; margin-bottom: 8px">Fingerprint · SHA-256 · updates as you type</div>
+<div aria-live="polite" style="font-family: 'JetBrains Mono', monospace; font-size: 17px; line-height: 1.7; word-spacing: 0.5em; overflow-wrap: anywhere">{{ hashSpaced }}</div>
+</div>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 12px 0 0; color: #7A2E12; font-size: 14px">An empty message still has a fingerprint, but it's the same for everyone. Write something of your own.</p>
+</sc-if>
+<div style="margin-top: 20px; display: flex; justify-content: flex-end">
+<a href="#styles" style="background: #3B3FD8; color: #FFFFFF; border-radius: 10px; padding: 14px 22px; font: 600 16px Inter, sans-serif; text-decoration: none">Continue to styles</a>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="avalanche-h" style="background: #15172B; color: #FFFFFF; border-radius: 20px; padding: 40px 32px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 28px">
+<div style="max-width: 640px">
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; color: #A9ACE8; font-size: 14px">TRY IT</p>
+<h2 id="avalanche-h" style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 36px; letter-spacing: -0.02em">One character changes everything</h2>
+<p style="margin: 0; color: #D9DAF5; line-height: 1.6">On the right is your message with its last character changed. That one change gives a new fingerprint and a different picture.</p>
+</div>
+<div style="text-align: right"><div style="font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; line-height: 1; color: #F0643C">{{ diffCount }}/64</div><div style="font-size: 14px; color: #A9ACE8; margin-top: 4px">fingerprint digits changed</div></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; background: #1E2140; border-radius: 14px; padding: 20px">
+<div style="flex: 0 0 150px; background: #FFFFFF; padding: 8px">
+<svg viewBox="0 0 80 100" style="display: block; width: 100%" aria-hidden="true"><rect width="80" height="100" fill="{{ avA.bg }}"></rect><g><sc-for list="{{ avA.shapes }}" as="s" hint-placeholder-count="0"><path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" opacity="{{ s.op }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for></g></svg>
+</div>
+<div style="flex: 1 1 180px; min-width: 0">
+<div style="font-size: 13px; color: #A9ACE8; margin-bottom: 6px">Your message ends</div>
+<div style="font-size: 17px; line-height: 1.5; margin-bottom: 14px; overflow-wrap: anywhere">{{ varPre }}<span style="background: #3B3FD8; color: #FFFFFF; padding: 0 3px; border-radius: 3px">{{ varOld }}</span></div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.8; display: flex; flex-wrap: wrap"><sc-for list="{{ hashA }}" as="c" hint-placeholder-count="0"><span style="{{ c.st }}">{{ c.ch }}</span></sc-for></div>
+</div>
+</div>
+<div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; background: #1E2140; border-radius: 14px; padding: 20px">
+<div style="flex: 0 0 150px; background: #FFFFFF; padding: 8px">
+<svg viewBox="0 0 80 100" style="display: block; width: 100%" aria-hidden="true"><rect width="80" height="100" fill="{{ avB.bg }}"></rect><g><sc-for list="{{ avB.shapes }}" as="s" hint-placeholder-count="0"><path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" opacity="{{ s.op }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for></g></svg>
+</div>
+<div style="flex: 1 1 180px; min-width: 0">
+<div style="font-size: 13px; color: #A9ACE8; margin-bottom: 6px">One character changed</div>
+<div style="font-size: 17px; line-height: 1.5; margin-bottom: 14px; overflow-wrap: anywhere">{{ varPre }}<span style="background: #F0643C; color: #15172B; padding: 0 3px; border-radius: 3px">{{ varNew }}</span></div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.8; display: flex; flex-wrap: wrap"><sc-for list="{{ hashB }}" as="c" hint-placeholder-count="0"><span style="{{ c.st }}">{{ c.ch }}</span></sc-for></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="styles">
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; color: #3B3FD8; font-size: 14px">02</p>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 24px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; letter-spacing: -0.02em">Choose a style</h2>
+<p style="margin: 0; color: #5B5E72">Every sample below is drawn from your message.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px">
+<sc-for list="{{ styles }}" as="item" hint-placeholder-count="12">
+<button type="button" onClick="{{ item.pick }}" aria-pressed="{{ item.pressed }}" style="{{ item.cardStyle }}">
+<svg viewBox="0 0 80 100" style="display: block; width: 100%; border-radius: 6px" aria-hidden="true"><rect width="80" height="100" fill="{{ item.art.bg }}"></rect><g><sc-for list="{{ item.art.shapes }}" as="s" hint-placeholder-count="0"><path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" opacity="{{ s.op }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for></g></svg>
+<span style="display: block; margin-top: 10px; font-weight: 600; font-size: 15px">{{ item.name }}</span>
+<span style="display: block; font-size: 13px; color: #5B5E72; line-height: 1.4">{{ item.desc }}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0">
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; color: #3B3FD8; font-size: 14px">03</p>
+<h2 style="margin: 0 0 20px; font-family: 'Space Grotesk', sans-serif; font-size: 36px; letter-spacing: -0.02em">Preview</h2>
+<div style="background: #ECEAE4; border-radius: 16px; padding: 40px 28px; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 340px; background: #FFFFFF; box-shadow: 0 2px 4px rgba(21,23,43,0.08), 0 24px 48px rgba(21,23,43,0.18); padding: 16px 16px 0">
+<svg viewBox="0 0 80 100" style="display: block; width: 100%" role="img" aria-label="Preview of your {{ sel.name }} print"><rect width="80" height="100" fill="{{ sel.art.bg }}"></rect><g><sc-for list="{{ sel.art.shapes }}" as="s" hint-placeholder-count="0"><path d="{{ s.d }}" fill="{{ s.fill }}" stroke="{{ s.stroke }}" stroke-width="{{ s.sw }}" opacity="{{ s.op }}" stroke-linecap="round" stroke-linejoin="round"></path></sc-for></g></svg>
+<div style="padding: 14px 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.6; color: #5B5E72">{{ hashLine1 }}<br>{{ hashLine2 }}<br>{{ sel.id }} · engine 1.0 · hp1</div>
+</div>
+</div>
+<p style="margin: 12px 0 0; font-size: 14px; color: #5B5E72">Low-resolution preview. The print file is sharper, but the same picture.</p>
+</div>
+
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; color: #3B3FD8; font-size: 14px">04</p>
+<h2 style="margin: 0 0 20px; font-family: 'Space Grotesk', sans-serif; font-size: 36px; letter-spacing: -0.02em">Confirm</h2>
+<div style="background: #FFFFFF; border: 1px solid #E6E4DE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 18px">
+<div>
+<div style="font-size: 13px; color: #5B5E72; margin-bottom: 6px">Your message, exactly as it will be fingerprinted</div>
+<div style="background: #F4F3EF; border-radius: 10px; padding: 14px; font-size: 17px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 27px">{{ msg }}</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font-size: 14px">
+<div><div style="color: #5B5E72">Style</div><div style="font-weight: 600">{{ sel.name }}</div></div>
+<div><div style="color: #5B5E72">Print sizes</div><div style="font-weight: 600">8×10 in · 10×12 in</div></div>
+<div><div style="color: #5B5E72">Characters</div><div style="font-weight: 600">{{ count }}</div></div>
+<div><div style="color: #5B5E72">Fingerprint starts</div><div style="font-weight: 600; font-family: 'JetBrains Mono', monospace">{{ hashShort }}</div></div>
+</div>
+<div style="background: #FFF1EA; border-radius: 10px; padding: 14px 16px; color: #7A2E12; line-height: 1.5"><strong>Check every character.</strong> A different letter, space or capital makes a completely different picture.</div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-weight: 500; cursor: pointer"><input type="checkbox" checked="{{ ok }}" onChange="{{ onOk }}" style="width: 20px; height: 20px; margin: 2px 0 0; accent-color: #3B3FD8; flex: none"> I've checked it. This is exactly the message I want.</label>
+<button type="button" disabled="{{ cantMake }}" onClick="{{ onMake }}" style="{{ makeStyle }}">{{ makeLabel }}</button>
+</div>
+</div>
+</section>
+
+<section id="files" style="background: #FFFFFF; border: 1px solid #E6E4DE; border-radius: 16px; padding: 28px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 320px">
+<p style="margin: 0 0 8px; font-family: 'JetBrains Mono', monospace; color: #3B3FD8; font-size: 14px">05</p>
+<h2 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-size: 36px; letter-spacing: -0.02em">Print files</h2>
+<sc-if value="{{ made }}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; color: #1F6B45; font-weight: 500">Ready: {{ sel.name }}, fingerprint {{ hashShort }}. 300 dpi PNG for any print shop or your own printer.</p>
+</sc-if>
+<sc-if value="{{ notMade }}" hint-placeholder-val="{{ true }}">
+<p style="margin: 0; color: #5B5E72">300 dpi PNG for any print shop or your own printer. Confirm your message in step 04 to unlock them.</p>
+</sc-if>
+</div>
+<sc-if value="{{ made }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="#files" download="thousand-words-8x10.png" style="background: #15172B; color: #FFFFFF; text-decoration: none; border-radius: 10px; padding: 14px 20px; font-weight: 600">Download 8×10 in<span style="display: block; font-weight: 400; font-size: 13px; color: #A9ACE8">2400×3000 px</span></a>
+<a href="#files" download="thousand-words-10x12.png" style="background: #15172B; color: #FFFFFF; text-decoration: none; border-radius: 10px; padding: 14px 20px; font-weight: 600">Download 10×12 in<span style="display: block; font-weight: 400; font-size: 13px; color: #A9ACE8">3000×3600 px</span></a>
+</div>
+</sc-if>
+<sc-if value="{{ notMade }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 12px; flex-wrap: wrap" aria-hidden="true">
+<div style="border: 1px dashed #CFCDC6; color: #5B5E72; border-radius: 10px; padding: 14px 20px; font-weight: 600">8×10 in<span style="display: block; font-weight: 400; font-size: 13px">2400×3000 px</span></div>
+<div style="border: 1px dashed #CFCDC6; color: #5B5E72; border-radius: 10px; padding: 14px 20px; font-weight: 600">10×12 in<span style="display: block; font-weight: 400; font-size: 13px">3000×3600 px</span></div>
+</div>
+</sc-if>
+</section>
+
+</main>
+
+<footer id="run" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 56px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; border-top: 1px solid #E6E4DE">
+<div>
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; margin-bottom: 6px">Open source. Runs on your computer.</div>
+<p style="margin: 0 0 12px; color: #5B5E72">No account, no upload. Clone the repo and run:</p>
+<code style="font-family: 'JetBrains Mono', monospace; background: #15172B; color: #FFFFFF; padding: 8px 12px; border-radius: 8px; display: inline-block">docker compose up</code>
+</div>
+<a id="support" href="#support" style="font-weight: 600; display: inline-flex; gap: 8px; align-items: center; padding: 12px 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>Support this project</a>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":4600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { msg: 'Happy 10th anniversary, Maya. Every day with you is still my favourite day.', picked: 'color-field', ok: false, made: false };
+  }
+
+  sha256(str) {
+    const ror = (x, n) => (x >>> n) | (x << (32 - n));
+    if (!Component._K) {
+      const K = [];
+      let n = 2;
+      while (K.length < 64) {
+        let prime = true;
+        for (let d = 2; d * d <= n; d++) if (n % d === 0) { prime = false; break; }
+        if (prime) K.push((Math.pow(n, 1 / 3) % 1) * 4294967296 | 0);
+        n++;
+      }
+      Component._K = K;
+    }
+    const K = Component._K;
+    const bytes = Array.from(new TextEncoder().encode(str));
+    const bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    for (let i = 7; i >= 0; i--) bytes.push(i >= 4 ? 0 : (bitLen >>> (i * 8)) & 255);
+    let H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    const w = new Array(64);
+    for (let o = 0; o < bytes.length; o += 64) {
+      for (let i = 0; i < 16; i++) w[i] = (bytes[o + 4 * i] << 24) | (bytes[o + 4 * i + 1] << 16) | (bytes[o + 4 * i + 2] << 8) | bytes[o + 4 * i + 3];
+      for (let i = 16; i < 64; i++) {
+        const a = w[i - 15], b = w[i - 2];
+        w[i] = (w[i - 16] + (ror(a, 7) ^ ror(a, 18) ^ (a >>> 3)) + w[i - 7] + (ror(b, 17) ^ ror(b, 19) ^ (b >>> 10))) | 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const t1 = (h + (ror(e, 6) ^ ror(e, 11) ^ ror(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+        const t2 = ((ror(a, 2) ^ ror(a, 13) ^ ror(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H = [H[0] + a, H[1] + b, H[2] + c, H[3] + d, H[4] + e, H[5] + f, H[6] + g, H[7] + h].map((x) => x | 0);
+    }
+    return H.map((x) => (x >>> 0).toString(16).padStart(8, '0')).join('');
+  }
+
+  art(id, hex, pal) {
+    const W = 80, H = 100;
+    let seed = 0x9e3779b9;
+    for (let i = 0; i < 64; i += 8) seed = Math.imul(seed ^ parseInt(hex.slice(i, i + 8), 16), 0x85ebca6b);
+    for (let i = 0; i < id.length; i++) seed = Math.imul(seed ^ id.charCodeAt(i), 0x27d4eb2d);
+    let st = seed >>> 0;
+    const r = () => { st = (st + 0x6D2B79F5) | 0; let t = Math.imul(st ^ (st >>> 15), 1 | st); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const f = (n) => Math.round(n * 10) / 10;
+    const cols = [pal.c1, pal.c2, pal.c3];
+    const pick = (arr) => arr[Math.floor(r() * arr.length)];
+    const S = [];
+    const fill = (d, color, op) => S.push({ d, fill: color, stroke: 'none', sw: 0, op: f(op * 100) / 100 });
+    const line = (d, color, sw, op) => S.push({ d, fill: 'none', stroke: color, sw: f(sw * 100) / 100, op: f(op * 100) / 100 });
+    const circ = (x, y, rad) => 'M' + f(x - rad) + ' ' + f(y) + 'a' + f(rad) + ' ' + f(rad) + ' 0 1 0 ' + f(2 * rad) + ' 0a' + f(rad) + ' ' + f(rad) + ' 0 1 0 ' + f(-2 * rad) + ' 0Z';
+    const rect = (x, y, w, h) => 'M' + f(x) + ' ' + f(y) + 'h' + f(w) + 'v' + f(h) + 'h' + f(-w) + 'Z';
+    const closed = (p) => {
+      const n = p.length; let d = 'M' + f(p[0][0]) + ' ' + f(p[0][1]);
+      for (let i = 0; i < n; i++) {
+        const p0 = p[(i - 1 + n) % n], p1 = p[i], p2 = p[(i + 1) % n], p3 = p[(i + 2) % n];
+        d += 'C' + f(p1[0] + (p2[0] - p0[0]) / 6) + ' ' + f(p1[1] + (p2[1] - p0[1]) / 6) + ' ' + f(p2[0] - (p3[0] - p1[0]) / 6) + ' ' + f(p2[1] - (p3[1] - p1[1]) / 6) + ' ' + f(p2[0]) + ' ' + f(p2[1]);
+      }
+      return d + 'Z';
+    };
+    const open = (p) => {
+      const n = p.length; const at = (i) => p[Math.max(0, Math.min(n - 1, i))];
+      let d = 'M' + f(p[0][0]) + ' ' + f(p[0][1]);
+      for (let i = 0; i < n - 1; i++) {
+        const p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
+        d += 'C' + f(p1[0] + (p2[0] - p0[0]) / 6) + ' ' + f(p1[1] + (p2[1] - p0[1]) / 6) + ' ' + f(p2[0] - (p3[0] - p1[0]) / 6) + ' ' + f(p2[1] - (p3[1] - p1[1]) / 6) + ' ' + f(p2[0]) + ' ' + f(p2[1]);
+      }
+      return d;
+    };
+    const blob = (cx, cy, rad, amp, n) => {
+      const a1 = r() * 6.28, a2 = r() * 6.28, a3 = r() * 6.28, p = [];
+      for (let k = 0; k < n; k++) {
+        const a = (k / n) * Math.PI * 2;
+        const rr = rad * (1 + amp * (0.6 * Math.sin(2 * a + a1) + 0.4 * Math.sin(3 * a + a2) + 0.25 * Math.sin(5 * a + a3)));
+        p.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
+      }
+      return closed(p);
+    };
+    const grid = (cx, cy, jit) => {
+      const pts = [];
+      for (let j = 0; j <= cy; j++) { const row = []; for (let i = 0; i <= cx; i++) {
+        const edgeX = i === 0 || i === cx, edgeY = j === 0 || j === cy;
+        row.push([(i / cx) * W + (edgeX ? 0 : (r() - 0.5) * 2 * jit * W / cx), (j / cy) * H + (edgeY ? 0 : (r() - 0.5) * 2 * jit * H / cy)]);
+      } pts.push(row); }
+      return pts;
+    };
+    const poly = (ps) => 'M' + ps.map((p) => f(p[0]) + ' ' + f(p[1])).join('L') + 'Z';
+
+    if (id === 'flow-field') {
+      const k1 = 1 + r() * 3, k2 = 1 + r() * 3, p1 = r() * 6.28, p2 = r() * 6.28, sw = r() * 3;
+      for (let i = 0; i < 110; i++) {
+        let x = r() * W, y = r() * H; const p = [[x, y]];
+        for (let s = 0; s < 18; s++) { const a = (Math.sin((x / W) * k1 * 3 + p1) + Math.cos((y / H) * k2 * 3 + p2)) * Math.PI * 0.6 + sw; x += Math.cos(a) * 2.2; y += Math.sin(a) * 2.2; p.push([x, y]); }
+        line(open(p), pick(cols), 0.35 + r() * 0.9, 0.55 + r() * 0.4);
+      }
+    } else if (id === 'color-field') {
+      const m = 7, gap = 4, n = 2 + Math.floor(r() * 2), ws = []; let tot = 0;
+      for (let i = 0; i < n; i++) { const v = 0.5 + r(); ws.push(v); tot += v; }
+      let y = m, prev = null; const avail = H - 2 * m - (n - 1) * gap;
+      for (let i = 0; i < n; i++) {
+        const h = (ws[i] / tot) * avail; let c = pick(cols); if (c === prev) c = cols[(cols.indexOf(c) + 1) % 3]; prev = c;
+        for (let L = 0; L < 4; L++) {
+          const p = []; const j = 1.3, x0 = m, x1 = W - m, y0 = y, y1 = y + h;
+          for (let x = x0; x < x1; x += 5) p.push([x + (r() - 0.5) * j, y0 + (r() - 0.5) * j]);
+          for (let yy = y0; yy < y1; yy += 5) p.push([x1 + (r() - 0.5) * j, yy + (r() - 0.5) * j]);
+          for (let x = x1; x > x0; x -= 5) p.push([x + (r() - 0.5) * j, y1 + (r() - 0.5) * j]);
+          for (let yy = y1; yy > y0; yy -= 5) p.push([x0 + (r() - 0.5) * j, yy + (r() - 0.5) * j]);
+          fill(closed(p), c, 0.32);
+        }
+        y += h + gap;
+      }
+    } else if (id === 'marbling') {
+      const A1 = 3 + r() * 6, f1 = 0.05 + r() * 0.1, A2 = 1 + r() * 4, f2 = 0.12 + r() * 0.15, q1 = r() * 6.28, q2 = r() * 6.28, comb = r() * 8;
+      const tones = [pal.c1, pal.c2, pal.c3, pal.bg, pal.bg]; const bands = 16;
+      for (let i = 0; i < bands; i++) {
+        const base = -10 + (i * (H + 20)) / bands, p = [];
+        for (let x = -6; x <= 86; x += 2.5) p.push([x, base + A1 * Math.sin(x * f1 + q1 + i * 0.3) + A2 * Math.sin(x * f2 + q2 + i * 0.7) + comb * Math.sin((base / H) * 6.28 + x * 0.08)]);
+        S.push({ d: open(p) + 'L86 115L-6 115Z', fill: pick(tones), stroke: pal.bg, sw: 0.4, op: 1 });
+      }
+    } else if (id === 'ink-bloom') {
+      const n = 3 + Math.floor(r() * 3);
+      for (let c = 0; c < n; c++) {
+        const cx = 10 + r() * 60, cy = 10 + r() * 80, R = 10 + r() * 18, col = pick(cols);
+        for (let j = 0; j < 10; j++) fill(blob(cx + (r() - 0.5) * 2, cy + (r() - 0.5) * 2, R * (1 - j * 0.08), 0.3, 14), col, 0.11);
+        line(blob(cx, cy, R * 1.06, 0.3, 14), col, 0.25, 0.6);
+        for (let k = 0; k < 8; k++) fill(circ(cx + (r() - 0.5) * R * 2.6, cy + (r() - 0.5) * R * 2.6, 0.2 + r() * 0.6), col, 0.6);
+      }
+    } else if (id === 'watercolor-wash') {
+      for (let w = 0; w < 6; w++) {
+        const cx = r() * W, cy = r() * H, R = 14 + r() * 16, col = pick(cols);
+        let last = '';
+        for (let L = 0; L < 7; L++) { last = blob(cx, cy, R * (0.8 + r() * 0.3), 0.35, 16); fill(last, col, 0.12); }
+        line(last, col, 0.3, 0.3);
+      }
+    } else if (id === 'geometric') {
+      const s = 20, tones = [pal.c1, pal.c2, pal.c3, pal.bg];
+      for (let j = 0; j < 5; j++) for (let i = 0; i < 4; i++) {
+        const x = i * s, y = j * s, b = pick(tones); let c = pick(tones); if (c === b) c = tones[(tones.indexOf(b) + 1 + Math.floor(r() * 3)) % 4];
+        fill(rect(x, y, s, s), b, 1);
+        const m = Math.floor(r() * 6);
+        if (m === 0) { const dx = r() < 0.5 ? 1 : -1, dy = r() < 0.5 ? 1 : -1, px = dx > 0 ? x : x + s, py = dy > 0 ? y : y + s; fill('M' + px + ' ' + py + 'L' + (px + dx * s) + ' ' + py + 'A' + s + ' ' + s + ' 0 0 ' + (dx * dy > 0 ? 1 : 0) + ' ' + px + ' ' + (py + dy * s) + 'Z', c, 1); }
+        else if (m === 1) fill('M' + x + ' ' + (y + s) + 'A' + s / 2 + ' ' + s / 2 + ' 0 0 1 ' + (x + s) + ' ' + (y + s) + 'Z', c, 1);
+        else if (m === 2) fill(circ(x + s / 2, y + s / 2, s * 0.38), c, 1);
+        else if (m === 3) fill(r() < 0.5 ? 'M' + x + ' ' + y + 'L' + (x + s) + ' ' + y + 'L' + x + ' ' + (y + s) + 'Z' : 'M' + x + ' ' + (y + s) + 'L' + (x + s) + ' ' + (y + s) + 'L' + (x + s / 2) + ' ' + y + 'Z', c, 1);
+        else if (m === 4) { for (let k = 0; k < 3; k++) fill(rect(x, y + 2 + k * 6.5, s, 3.2), c, 1); }
+        else { fill(circ(x + s / 2, y + s / 2, s * 0.16), c, 1); line(circ(x + s / 2, y + s / 2, s * 0.32), c, 1.6, 1); }
+      }
+    } else if (id === 'topographic') {
+      const n = 2 + Math.floor(r() * 2);
+      for (let c = 0; c < n; c++) {
+        const cx = 10 + r() * 60, cy = 12 + r() * 76, q1 = r() * 6.28, q2 = r() * 6.28, dx = (r() - 0.5) * 0.8, dy = (r() - 0.5) * 0.8;
+        for (let k = 14; k >= 0; k--) {
+          const base = 2.5 + k * 3.6, p = [];
+          for (let t = 0; t < 36; t++) { const a = (t / 36) * 6.28; const rr = base * (1 + 0.22 * Math.sin(2 * a + q1 + k * 0.12) + 0.12 * Math.sin(3 * a + q2)); p.push([cx + k * dx + Math.cos(a) * rr, cy + k * dy + Math.sin(a) * rr]); }
+          if (k === 0) fill(closed(p), pal.c2, 0.7);
+          line(closed(p), k % 5 === 0 ? pal.c3 : pal.c1, k % 5 === 0 ? 0.7 : 0.3, 0.8);
+        }
+      }
+    } else if (id === 'stained-glass') {
+      const g = grid(5, 6, 0.35), tones = [pal.c1, pal.c2, pal.c3, '#E9D8A6'];
+      for (let j = 0; j < 6; j++) for (let i = 0; i < 5; i++) {
+        const a = g[j][i], b = g[j][i + 1], c = g[j + 1][i + 1], d = g[j + 1][i];
+        if (r() < 0.4) { S.push({ d: poly([a, b, c]), fill: pick(tones), stroke: '#1A1A1A', sw: 1.1, op: 0.95 }); S.push({ d: poly([a, c, d]), fill: pick(tones), stroke: '#1A1A1A', sw: 1.1, op: 0.95 }); }
+        else S.push({ d: poly([a, b, c, d]), fill: pick(tones), stroke: '#1A1A1A', sw: 1.1, op: 0.95 });
+      }
+    } else if (id === 'nebula') {
+      const fr = 0.6 + r() * 1.2, ph = r() * 6.28;
+      for (let i = 0; i < 45; i++) { const t = r(); fill(circ(t * W, H / 2 + Math.sin(t * 6.28 * fr + ph) * 25 + (r() - 0.5) * 22, 6 + r() * 16), pick(cols), 0.07 + r() * 0.08); }
+      for (let i = 0; i < 140; i++) fill(circ(r() * W, r() * H, 0.12 + r() * 0.38), '#FFFFFF', 0.35 + r() * 0.65);
+      for (let i = 0; i < 6; i++) fill(circ(r() * W, r() * H, 0.7), '#FFFFFF', 0.95);
+    } else if (id === 'crystalline') {
+      const g = grid(4, 5, 0.4);
+      for (let j = 0; j < 5; j++) for (let i = 0; i < 4; i++) {
+        const a = g[j][i], b = g[j][i + 1], c = g[j + 1][i + 1], d = g[j + 1][i];
+        const tris = r() < 0.5 ? [[a, b, c], [a, c, d]] : [[a, b, d], [b, c, d]];
+        tris.forEach((t) => S.push({ d: poly(t), fill: pick(cols), stroke: '#FFFFFF', sw: 0.35, op: f((0.35 + r() * 0.55) * 100) / 100 }));
+      }
+    } else if (id === 'textile') {
+      let y = 0; while (y < H) { const h = 1.5 + r() * 7; if (r() < 0.7) fill(rect(0, y, W, h), pick(cols), 0.5); y += h; }
+      let x = 0; while (x < W) { const w = 1.5 + r() * 7; if (r() < 0.7) fill(rect(x, 0, w, H), pick(cols), 0.4); x += w; }
+      let d = ''; for (let yy = 0.7; yy < H; yy += 1.4) d += 'M0 ' + f(yy) + 'H80';
+      line(d, pal.c3, 0.15, 0.25);
+    } else {
+      const A = 4 + r() * 8, fq = 0.04 + r() * 0.06, ph = r() * 6.28, B = 1 + r() * 4, f2 = 0.1 + r() * 0.1, ph2 = r() * 6.28, off = Math.floor(r() * 3);
+      for (let i = 0; i < 26; i++) {
+        const base = -10 + (i * (H + 20)) / 26, p = [];
+        for (let x = -10; x <= 90; x += 5) p.push([x, base + A * Math.sin(x * fq + ph + i * 0.25) + B * Math.sin(x * f2 + ph2)]);
+        line(open(p), cols[(i + off) % 3], 5 + r() * 6, 0.35);
+        if (r() < 0.35) line(open(p), '#FFFFFF', 0.4, 0.5);
+      }
+    }
+    return { bg: pal.bg, shapes: S };
+  }
+
+  renderVals() {
+    const msg = this.state.msg;
+    const hex = this.sha256(msg);
+    const list = [
+      ['flow-field', 'Flow Field', 'Fine lines on an invisible current', '#3B3FD8', '#7FB7FF', '#15172B', '#EEF3FF'],
+      ['color-field', 'Color Field', 'Large soft blocks of colour', '#3B3FD8', '#F0643C', '#15172B', '#FFE8D6'],
+      ['marbling', 'Marbling', 'Swirls of ink on water', '#1F7A8C', '#BFDBF7', '#022B3A', '#E1E5F2'],
+      ['ink-bloom', 'Ink Bloom', 'Ink diffusing in water', '#6C4AB6', '#E87EA1', '#15172B', '#FAF3F8'],
+      ['watercolor-wash', 'Watercolor Wash', 'Layered translucent washes', '#5B9BC8', '#F08A8A', '#5D7B9D', '#FAF0D7'],
+      ['geometric', 'Geometric', 'Bold flat shapes and arcs', '#F0643C', '#2B2D42', '#FFD166', '#F7F4EA'],
+      ['topographic', 'Topographic', 'Contour lines like a map', '#2A9D8F', '#E9C46A', '#264653', '#F1F6F1'],
+      ['stained-glass', 'Stained Glass', 'Luminous lead-lined cells', '#C1121F', '#003049', '#F4A261', '#1A1A1A'],
+      ['nebula', 'Nebula', 'Cosmic dust and glow', '#F72585', '#7B5CFF', '#4CC9F0', '#10102A'],
+      ['crystalline', 'Crystalline', 'Faceted shards, refractions', '#A0C4FF', '#BDB2FF', '#5A5FD8', '#F5F7FF'],
+      ['textile', 'Textile', 'Woven abstract texture', '#BC6C25', '#283618', '#DDA15E', '#FEFAE0'],
+      ['iridescent', 'Iridescent', 'Oil-slick gradients', '#5EE6F2', '#FF9CF0', '#7B61FF', '#F4FFF6']
+    ];
+    const styles = list.map(([id, name, desc, c1, c2, c3, bg]) => {
+      const on = this.state.picked === id;
+      return { id, name, desc, pressed: on ? 'true' : 'false', art: this.art(id, hex, { c1, c2, c3, bg }),
+        cardStyle: 'text-align: left; font: inherit; color: #15172B; cursor: pointer; background: #FFFFFF; border-radius: 14px; padding: 10px 10px 14px; border: 2px solid ' + (on ? '#3B3FD8' : '#E6E4DE') + '; box-shadow: ' + (on ? '0 0 0 4px #DDDEFB' : 'none'),
+        pick: () => this.setState({ picked: id, made: false }) };
+    });
+    const sel = styles.find((s) => s.id === this.state.picked) || styles[1];
+    const backs = ['flow-field', 'nebula', 'geometric'].filter((x) => x !== sel.id);
+    const back1 = styles.find((s) => s.id === backs[0]).art;
+    const back2 = styles.find((s) => s.id === backs[1]).art;
+
+    // One-character change
+    const base = msg.length ? msg : 'a';
+    const i = base.length - 1, old = base[i];
+    let nw;
+    if (old === '.') nw = '!';
+    else if (old === '!') nw = '.';
+    else if (old.toUpperCase() !== old) nw = old.toUpperCase();
+    else if (old.toLowerCase() !== old) nw = old.toLowerCase();
+    else nw = '.';
+    const variant = base.slice(0, i) + nw;
+    const hexA = this.sha256(base), hexB = this.sha256(variant);
+    const from = Math.max(0, i - 34);
+    const varPre = (from > 0 ? '…' : '') + base.slice(from, i);
+    let diffCount = 0;
+    const mk = (h, other, diffColor) => h.split('').map((ch, k) => {
+      const diff = ch !== other[k]; if (diff && diffColor === '#F0643C') diffCount++;
+      return { ch, st: 'color: ' + (diff ? diffColor : '#8B8EB8') + '; font-weight: ' + (diff ? '500' : '400') + (k % 8 === 7 ? '; margin-right: 0.6em' : '') };
+    });
+    const hashB = mk(hexB, hexA, '#F0643C');
+    const hashA = mk(hexA, hexB, '#FFFFFF');
+    const avStyle = sel.id;
+    const avPal = list.find((x) => x[0] === avStyle);
+    const pal = { c1: avPal[3], c2: avPal[4], c3: avPal[5], bg: avPal[6] };
+
+    const groups = hex.match(/.{8}/g);
+    const empty = msg.trim().length === 0;
+    const cantMake = !this.state.ok || empty;
+    return {
+      msg, count: msg.length, empty,
+      hashSpaced: groups.join(' '), hashLine1: groups.slice(0, 4).join(' '), hashLine2: groups.slice(4).join(' '), hashShort: hex.slice(0, 8),
+      onMsg: (e) => this.setState({ msg: e.target.value.slice(0, 1000), ok: false, made: false }),
+      styles, sel, back1, back2,
+      varPre, varOld: old, varNew: nw, hashA, hashB, diffCount,
+      avA: this.art(avStyle, hexA, pal), avB: this.art(avStyle, hexB, pal),
+      ok: this.state.ok, onOk: (e) => this.setState({ ok: e.target.checked, made: false }),
+      cantMake, made: this.state.made, notMade: !this.state.made,
+      makeLabel: this.state.made ? 'Print files ready ↓' : (empty ? 'Write a message first' : (this.state.ok ? 'Make print files' : 'Tick the box above to continue')),
+      makeStyle: 'border: 0; border-radius: 10px; padding: 16px 22px; font: 600 17px Inter, sans-serif; ' + (cantMake ? 'background: #E6E4DE; color: #4A4D63; cursor: not-allowed' : 'background: #F0643C; color: #15172B; cursor: pointer'),
+      onMake: () => { if (!cantMake) { this.setState({ made: true }); try { const el = document.getElementById('files'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} } }
+    };
+  }
+}
+</script>
+</body>
+</html>

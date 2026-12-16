@@ -18,3 +18,4 @@
 | OQ-14 | ✅ DECIDED 2026-12-16: static site + videos **and** a free Hugging Face Spaces live demo (Docker Space). | owner | — |
 | OQ-15 | Final project name (check GitHub/PyPI/domain availability)? | owner | 'Hashprint' (working) |
 | OQ-16 | Donation platform(s): GitHub Sponsors, Buy Me a Coffee, Open Collective? | owner | GitHub Sponsors + Buy Me a Coffee |
+| OQ-17 | ✅ DECIDED 2026-12-16: styles are fixed **templates** — grid thumbnails and hero prints are pre-rendered once per ENGINE_VERSION from demo hashes and shipped as static images. Per message: ONE low-res diffusion render of the chosen style = the preview (the base image); the final print = that same base, upscaled + laid out. 'One character' section: live fingerprint diff; its pictures are a pre-rendered demo pair. | owner | — |

@@ -38,5 +38,14 @@ Records all of the above + golden-image hashes. Immutable after release.
   must be tested for byte-equality before it is called canonical. Hence S-1 decides whether arm64 gets its own goldens.
 - Fix the container's thread count in the image (env vars), not from the host CPU count.
 
+## Preview → print pipeline (OQ-17)
+- `base = diffuse(render_key)` at the generator's native resolution — this IS the preview.
+- `print = layout(upscale(base))` — deterministic upscaler + resize + hash strip. No second diffusion pass.
+- The base PNG is cached by render_key; "Make print files" starts from the cached base.
+- The preview must never use a cheaper setting (smaller size, fewer steps, other device) than the final base,
+  or it would be a different picture. Display downscaling of the base for the UI is fine.
+- Style template images (grid, hero, demo pair) are rendered by the same pipeline from demo hashes at release
+  time and versioned with the ENGINE_VERSION; they double as golden-image fixtures.
+
 ## Fast previews
-On Apple Silicon, MPS/GPU may be used for **previews only**; final print renders always use the CPU path.
+MPS/GPU is **not** used for previews: the preview is the canonical base, so it must come from the CPU path.

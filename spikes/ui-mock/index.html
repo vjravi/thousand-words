@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Throwaway hi-fi mock for T-06. No network, no fonts, no trackers. See docs/design/ui-spec.md -->
+<!-- CSP only blocks network-type capabilities so the mock works from file:// in every browser. -->
+<meta http-equiv="Content-Security-Policy" content="connect-src 'none'; font-src 'none'; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Thousand Words — UI mock (T-06)</title>
+<link rel="stylesheet" href="style.css">
+<script src="mock-hash.js" defer></script>
+<script src="mock-styles.js" defer></script>
+<script src="mock-jobs.js" defer></script>
+<script src="mock.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#step-write">Skip to your message</a>
+
+<!-- ============ MOCK CONTROLS (not part of the product) ============ -->
+<aside class="mockbar" aria-label="Mock controls (not part of the product)">
+  <strong class="mockbar__title">MOCK CONTROLS</strong>
+  <label>Variant
+    <select id="mock-variant">
+      <option value="local">Local (Docker)</option>
+      <option value="site">Demo site (GitHub Pages)</option>
+      <option value="hf">Live demo (Hugging Face)</option>
+    </select>
+  </label>
+  <label>Theme
+    <select id="mock-theme">
+      <option value="light" selected>Light</option>
+      <option value="auto">System</option>
+      <option value="dark">Dark</option>
+    </select>
+  </label>
+  <label>Next job
+    <select id="mock-outcome">
+      <option value="ok">Succeeds</option>
+      <option value="fail">Fails (render error)</option>
+      <option value="down">Engine unreachable</option>
+      <option value="oom">Out of memory</option>
+      <option value="ratelimit">Rate limited (HF)</option>
+    </select>
+  </label>
+  <label class="mockbar__check"><input type="checkbox" id="mock-fast" checked> Fast timers</label>
+  <label class="mockbar__check"><input type="checkbox" id="mock-firstrun"> First-run download</label>
+</aside>
+
+<header class="hero" role="banner">
+  <div class="hero__art" aria-hidden="true"></div>
+  <div class="wrap hero__inner">
+    <div>
+      <p class="hero__eyebrow">Every message makes its own picture</p>
+      <h1 class="brand">Thousand Words</h1>
+      <p class="tagline">A message becomes a picture. Change one character, and the picture changes completely.</p>
+    </div>
+    <a class="support-link" href="#support">♥ Support this project</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="banner" class="banner" hidden></div>
+  <div id="firstrun" class="banner banner--info" hidden>
+    <p>First run: downloading the art model (<span id="firstrun-pct">0</span> %). This happens once.</p>
+    <div class="bar"><div class="bar__fill" id="firstrun-bar"></div></div>
+  </div>
+  <div id="nocrypto" class="callout callout--error" role="alert" hidden>
+    This browser can't compute fingerprints. Please use a current version of Firefox, Chrome, Edge or Safari.
+  </div>
+</div>
+
+<main class="wrap layout">
+  <!-- ============ STEP 1 — WRITE ============ -->
+  <section class="step step--write" id="step-write" aria-labelledby="h-write" tabindex="-1">
+    <h2 id="h-write"><span class="step__n" aria-hidden="true">1</span> Write your message</h2>
+    <label for="msg" class="field-label">Your message</label>
+    <textarea id="msg" rows="6" dir="auto" autocomplete="off" autocapitalize="sentences" spellcheck="false"
+      data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"
+      placeholder="Write something for someone. Every letter, space and line break counts."
+      aria-describedby="msg-count msg-status"></textarea>
+    <div class="row row--between">
+      <p id="msg-count" class="counter"><span id="count-n">0</span> / 1000<span class="sr-only"> characters</span></p>
+      <div class="row">
+        <label class="check-inline"><input type="checkbox" id="spell"> Check spelling</label>
+        <button type="button" class="btn btn--quiet" id="clear">Clear message</button>
+      </div>
+    </div>
+    <p class="hint hint--small" id="spell-hint" hidden>Some browsers send text to an online spelling service when this is on.</p>
+    <div id="msg-status" class="msg-status" aria-live="off"></div>
+
+    <div class="fingerprint" id="fp">
+      <div class="row row--between">
+        <span class="fp__label">Fingerprint <span class="muted">(SHA-256 hash)</span></span>
+        <button type="button" class="btn btn--quiet btn--sm" id="copy-fp" disabled>Copy</button>
+      </div>
+      <p class="fp__value mono" id="fp-value"><span class="muted">Your fingerprint will appear here as you type.</span></p>
+    </div>
+
+    <div class="row next-row">
+      <button type="button" class="btn btn--primary" id="btn-next-style" disabled>Continue to styles <span aria-hidden="true">↓</span></button>
+    </div>
+    <p class="privacy" id="privacy-note">Your message stays on this device. The art is made from its fingerprint by the engine running on your own computer.</p>
+    <details class="disclosure">
+      <summary>What's public?</summary>
+      <p>The fingerprint is printed on your artwork, so anyone who sees the print can read it. It can't be turned back into your message — but a short or common message (like "I love you" or a name) can be found by someone who guesses it and checks. For a message only the two of you know, make it longer and personal.</p>
+    </details>
+  </section>
+
+  <!-- ============ STEP 2 — STYLE ============ -->
+  <section class="step step--style" id="step-style" aria-labelledby="h-style">
+    <h2 id="h-style"><span class="step__n" aria-hidden="true">2</span> Choose a style</h2>
+    <fieldset class="styles">
+      <legend class="sr-only">Style</legend>
+      <p class="hint">Samples are made from demo messages, not yours. Your image will be different.
+        <span class="badge badge--mock">Mock: placeholder art, not real renders</span></p>
+      <div class="style-grid" id="style-grid"><!-- filled by mock.js --></div>
+    </fieldset>
+  </section>
+
+  <!-- ============ STEP 3 — PREVIEW ============ -->
+  <section class="step step--preview" id="step-preview" aria-labelledby="h-preview">
+    <h2 id="h-preview"><span class="step__n" aria-hidden="true">3</span> Preview</h2>
+    <div id="preview-local">
+      <figure class="preview" id="preview-fig" aria-busy="false">
+        <div class="preview__frame" id="preview-frame">
+          <p class="preview__empty" id="preview-empty">Write a message and choose a style to see a preview.</p>
+        </div>
+        <div class="preview__stale" id="preview-stale" hidden><p>Out of date — your message or style changed.</p></div>
+        <figcaption id="preview-cap" class="hint"></figcaption>
+      </figure>
+      <p class="hint" id="preview-queue" hidden></p>
+      <div class="row">
+        <button type="button" class="btn btn--primary" id="btn-preview" disabled>Make a preview</button>
+        <button type="button" class="btn btn--quiet" id="btn-preview-cancel" hidden>Cancel</button>
+      </div>
+      <p class="hint hint--small" id="preview-reason">Write a message and choose a style to see a preview.</p>
+      <div id="preview-error" class="callout callout--error" role="alert" hidden></div>
+    </div>
+    <div id="preview-site" hidden>
+      <p>Previews and print files are made on your own computer. Browse the gallery to see this style.</p>
+      <p><a href="#gallery">Open the style gallery</a> <span class="badge badge--mock">mock link</span></p>
+    </div>
+  </section>
+
+  <!-- ============ STEP 4 — CONFIRM ============ -->
+  <section class="step step--confirm" id="step-confirm" aria-labelledby="h-confirm">
+    <h2 id="h-confirm"><span class="step__n" aria-hidden="true">4</span> Confirm</h2>
+    <p class="hint" id="confirm-needs">Write a message and choose a style first.</p>
+    <div id="confirm-body" hidden>
+      <p class="field-label" id="exact-label">Your message, exactly as it will be fingerprinted</p>
+      <div class="exact mono-ish" id="exact" dir="auto" role="textbox" aria-readonly="true" aria-multiline="true" aria-labelledby="exact-label" tabindex="0"></div>
+      <label class="check-inline"><input type="checkbox" id="show-ws"> Show spaces and line breaks</label>
+      <ul class="notices" id="notices"></ul>
+      <dl class="summary">
+        <div><dt>Fingerprint</dt><dd class="mono" id="sum-fp"></dd></div>
+        <div><dt>Style</dt><dd id="sum-style"></dd></div>
+        <div><dt>Engine version</dt><dd class="mono" id="sum-engine">1.0.0 · hp1 <span class="badge badge--mock">mock</span></dd></div>
+        <div><dt>Print sizes</dt><dd>8×8 in on 8×10 in sheet · 10×10 in on 10×12 in sheet</dd></div>
+      </dl>
+      <div class="callout callout--warn" role="note">
+        <strong>One character changes everything.</strong> A different letter, space, capital or line break makes a completely different picture and fingerprint. Check your message carefully.
+      </div>
+      <label class="check-confirm"><input type="checkbox" id="confirm-ok"> I've checked it — this is exactly the message I want.</label>
+      <p class="msg-status" id="confirm-reset" hidden>You changed your message or style, so please check and confirm again.</p>
+    </div>
+    <div class="row" id="render-row">
+      <button type="button" class="btn btn--primary btn--lg" id="btn-render" disabled aria-describedby="render-reason">Make print files</button>
+    </div>
+    <p class="hint hint--small" id="render-reason">Write a message and choose a style first.</p>
+  </section>
+
+  <!-- ============ STEP 5 — PRINT FILES ============ -->
+  <section class="step step--print" id="step-print" aria-labelledby="h-print">
+    <h2 id="h-print"><span class="step__n" aria-hidden="true">5</span> Print files</h2>
+
+    <div id="print-local">
+      <p class="hint" id="print-lead">About 1–3 minutes on a laptop. You can keep this tab in the background.</p>
+
+      <div id="render-progress" hidden>
+        <p class="hint" id="render-queue" hidden></p>
+        <ol class="stages" id="stages"></ol>
+        <div class="bar" role="progressbar" id="render-bar" aria-label="Making print files" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar__fill" id="render-fill"></div></div>
+        <div class="row"><span class="hint" id="render-elapsed">0 s</span><button type="button" class="btn btn--quiet" id="btn-render-cancel">Cancel</button></div>
+      </div>
+      <div id="render-error" class="callout callout--error" role="alert" tabindex="-1" hidden></div>
+
+      <div id="render-done" hidden>
+        <h3 id="done-h" tabindex="-1">Your print files are ready.</h3>
+        <p class="callout callout--warn" id="done-stale" hidden></p>
+        <div class="print-grid">
+          <div>
+            <div class="seg" role="group" aria-label="Sheet size">
+              <button type="button" class="seg__btn" id="sheet-8" aria-pressed="true">8×10 in</button>
+              <button type="button" class="seg__btn" id="sheet-10" aria-pressed="false">10×12 in</button>
+            </div>
+            <figure class="sheet-wrap">
+              <div class="sheet" id="sheet" data-size="8">
+                <div class="sheet__art" id="sheet-art"></div>
+                <div class="sheet__strip">
+                  <p class="mono" id="strip-1"></p>
+                  <p class="mono" id="strip-2"></p>
+                </div>
+              </div>
+              <figcaption class="hint" id="sheet-cap">8×10 in sheet: 8×8 in art on top, 2 in strip below. The bottom strip carries the fingerprint, style and engine version, so anyone can verify the print.</figcaption>
+              <div class="strip-zoom mono" role="group" aria-label="Strip text, enlarged"><p id="zoom-1"></p><p id="zoom-2"></p></div>
+            </figure>
+          </div>
+          <div>
+            <ul class="downloads">
+              <li><button type="button" class="btn btn--download" data-dl="8">8×10 in sheet<span>PNG, 2400×3000 px, 300 dpi</span></button></li>
+              <li><button type="button" class="btn btn--download" data-dl="10">10×12 in sheet<span>PNG, 3000×3600 px, 300 dpi</span></button></li>
+              <li><button type="button" class="btn btn--download" data-dl="screen">Screen image<span>PNG, 1024×1024 px</span></button></li>
+            </ul>
+            <p class="hint hint--small"><span class="badge badge--mock">mock</span> Downloads are small SVG placeholders generated in your browser.</p>
+            <details class="disclosure">
+              <summary>Print tips</summary>
+              <p>Print at 100 % / "Actual size", not "Fit to page". Use matte photo paper for best colour. If your printer adds a white border, that's fine — the strip stays readable.</p>
+            </details>
+            <p class="support-line">Made something you love? You can <a href="#support">support this project</a> — it's free and always will be.</p>
+            <button type="button" class="btn btn--quiet" id="btn-again">Make another</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="print-site" hidden>
+      <div class="runbox">
+        <h3>Run it yourself — free, private, no account.</h3>
+        <pre class="mono"><code>docker compose up
+open http://localhost:8080</code></pre>
+        <button type="button" class="btn btn--quiet btn--sm" id="copy-run">Copy</button>
+      </div>
+      <div class="video-slot" role="img" aria-label="Demo video placeholder">Demo video (placeholder — no embed in mock)</div>
+      <p><a href="#gallery">See the full gallery</a> <span class="badge badge--mock">mock link</span></p>
+    </div>
+  </section>
+
+  <!-- ============ VERIFY ============ -->
+  <section class="step step--verify" aria-labelledby="h-verify">
+    <h2 id="h-verify">Verify a print</h2>
+    <details class="disclosure">
+      <summary>Check a fingerprint from a print</summary>
+      <label class="field-label" for="verify-in">Fingerprint from the print's strip</label>
+      <input id="verify-in" class="mono input" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="verify-out">
+      <p id="verify-out" class="msg-status" aria-live="polite"></p>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Open source · Runs on your computer · <a href="#source">Source code</a> · <a href="#support" id="support">Support this project</a> · Engine <span class="mono">1.0.0</span></p>
+    <p class="hint hint--small">UI mock for review (T-06). Makes no network requests. Art is placeholder SVG, not the real engine.</p>
+  </div>
+</footer>
+
+<!-- Screen-reader live regions -->
+<div class="sr-only" aria-live="polite" id="live-polite"></div>
+<div class="sr-only" aria-live="assertive" id="live-assert"></div>
+</body>
+</html>

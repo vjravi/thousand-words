@@ -30,6 +30,11 @@ or Open Collective. Links only; nothing to build or secure.
 | AWS Lambda hosted rendering | ≈ $0.01–0.03/image after free tier + ~$2–3/mo fixed |
 | Card payments | 2.9% + $0.30 per charge |
 
+## Work per message (OQ-17)
+One diffusion render (preview/base) + one upscale (only if the user makes print files). Grid thumbnails are
+static files, so they cost nothing per user. On the free HF Space this keeps each request to roughly one
+preview render; S-1 measures whether that is ~30 s or several minutes on 2 vCPU.
+
 ## To measure in spike S-1
 Render time and peak RAM on: a typical laptop CPU, a GitHub Actions runner (CI time limits), and the free
 demo host (is a live demo usable at all?).
