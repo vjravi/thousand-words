@@ -1,0 +1,244 @@
+{
+ "engine_version": "0.1.0-dev",
+ "status": "dev — not released; generator is a PLACEHOLDER until ADR-0005",
+ "hash_scheme": "hp1",
+ "hashing": {
+  "max_code_points": 1000,
+  "trim": [
+   "U+0009",
+   "U+000A",
+   "U+000B",
+   "U+000C",
+   "U+000D",
+   "U+0020",
+   "U+00A0",
+   "U+FEFF"
+  ],
+  "normalization": "NFC",
+  "unicode_version": "15.0.0"
+ },
+ "generator": "stub",
+ "generator_config": {
+  "kind": "procedural-integer",
+  "native_px": 768,
+  "progress_steps": 8
+ },
+ "weights": [],
+ "scheduler": null,
+ "steps": null,
+ "guidance": null,
+ "native_resolution": 768,
+ "master_resolution": 3072,
+ "upscaler": {
+  "id": "lanczos3-int4096-x4",
+  "factor": 4,
+  "table": [
+   [
+    64,
+    -434,
+    1802,
+    3145,
+    -606,
+    125,
+    0
+   ],
+   [
+    8,
+    -125,
+    494,
+    3983,
+    -348,
+    84,
+    0
+   ],
+   [
+    0,
+    84,
+    -348,
+    3983,
+    494,
+    -125,
+    8
+   ],
+   [
+    0,
+    125,
+    -606,
+    3145,
+    1802,
+    -434,
+    64
+   ]
+  ],
+  "denominator": 4096,
+  "edges": "clamp",
+  "tile_rows": 128
+ },
+ "resize_filter": "area-exact-integer (box, rational overlaps)",
+ "outputs": {
+  "base.png": 768,
+  "screen.png": 1024,
+  "sheet-8x10": [
+   2400,
+   3000
+  ],
+  "sheet-10x12": [
+   3000,
+   3600
+  ]
+ },
+ "strip": {
+  "font_file": "JetBrainsMono-Regular.ttf",
+  "font_sha256": "a0bf60ef0f83c5ed4d7a75d45838548b1f6873372dfac88f71804491898d138f",
+  "font_source": "https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip",
+  "font_license": "OFL-1.1",
+  "font_version": "2.304",
+  "layout": {
+   "art": "flush top, square",
+   "strip": "white, 3 centred lines: hash[0:32] / hash[32:64] in groups of 8, then style · engine · scheme",
+   "paper": 255,
+   "ink": 26,
+   "dpi": 300,
+   "layout_engine": "pillow-basic",
+   "sheets": [
+    {
+     "name": "8x10",
+     "art_px": 2400,
+     "width_px": 2400,
+     "height_px": 3000,
+     "page_in": [
+      8,
+      10
+     ],
+     "font_px": 42,
+     "line_px": 64,
+     "gap_px": 24
+    },
+    {
+     "name": "10x12",
+     "art_px": 3000,
+     "width_px": 3000,
+     "height_px": 3600,
+     "page_in": [
+      10,
+      12
+     ],
+     "font_px": 50,
+     "line_px": 76,
+     "gap_px": 28
+    }
+   ]
+  }
+ },
+ "encoder": {
+  "png": {
+   "bit_depth": 8,
+   "color_type": "RGB",
+   "interlace": false,
+   "filter": "adaptive-min-abs-sum-per-row",
+   "zlib_level": 6,
+   "zlib_wbits": 15,
+   "zlib_memlevel": 9,
+   "zlib_strategy": "default",
+   "idat_chunk_bytes": 1048576,
+   "chunks": [
+    "IHDR",
+    "sRGB",
+    "gAMA",
+    "cHRM",
+    "pHYs?",
+    "tEXt*",
+    "IDAT+",
+    "IEND"
+   ],
+   "srgb_intent": 0,
+   "gama": 45455,
+   "time_chunk": false,
+   "icc": false
+  },
+  "pdf": {
+   "version": "1.4",
+   "date": "D:20000101000000Z",
+   "image": "png-idat-reuse FlateDecode Predictor15",
+   "colorspace": "DeviceRGB",
+   "id": "sha256(stream+meta)[0:16]"
+  },
+  "zlib_runtime_version": "1.2.13"
+ },
+ "base_image": {
+  "ref": "python:3.12-slim-bookworm",
+  "index_digest": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64",
+  "platform_digests": {
+   "linux/amd64": "sha256:1475c4f5b6bcb7d35e57661d6f5d7429ec4041275633c15f2b49350ac898276d",
+   "linux/arm64": "sha256:209c477b2d5268b578d813ae5a4668682b55252a5b32ad1148dd49e937119101"
+  }
+ },
+ "threads": 4,
+ "env_flags": {
+  "OMP_NUM_THREADS": "4",
+  "MKL_NUM_THREADS": "4",
+  "OPENBLAS_NUM_THREADS": "4",
+  "NUMEXPR_NUM_THREADS": "4"
+ },
+ "platforms": [
+  "linux/amd64",
+  "linux/arm64"
+ ],
+ "styles": [
+  {
+   "id": "flow-field",
+   "template_sha256": "bf22e8f9b29d745ba7233e77b684b7a14740f637c54c575d4e59e15c646c647b"
+  },
+  {
+   "id": "color-field",
+   "template_sha256": "9ff384c9da58fd2358b531a264cc858228342dc58760639dbed7a1c98d9d66fd"
+  },
+  {
+   "id": "marbling",
+   "template_sha256": "063a6fae4ee05e105fc7743dfb879889961df3ba42a5e80331eb3c4ed59921e3"
+  },
+  {
+   "id": "ink-bloom",
+   "template_sha256": "f60a6f0ed59d15939ed48a171c8577fb24e0624633d6bc052a40aeb182070d17"
+  },
+  {
+   "id": "watercolor-wash",
+   "template_sha256": "be91fcd47e747b6f3f762b536601432c05c5b190146d99abda8d9daf5ad5ffe5"
+  },
+  {
+   "id": "geometric",
+   "template_sha256": "fdc3565f7902a3463c581145bf850dc511a41af9003c42ab43827f094b6d26cd"
+  },
+  {
+   "id": "topographic",
+   "template_sha256": "11ba190f43e15767271be6d076e65162009c7678c85f372f9625f69d1a8990a7"
+  },
+  {
+   "id": "stained-glass",
+   "template_sha256": "34ce259c541433b92b708aa43d61653bb644050ff09cabe06c171d326d69d0bd"
+  },
+  {
+   "id": "nebula",
+   "template_sha256": "7388f2e4f3f35c64ff0745834b33c86eb0154f84bb632621fab30dc61e33fed5"
+  },
+  {
+   "id": "crystalline",
+   "template_sha256": "c7ea85e50434213eca0a34dde50cb2bd175beb019d4501d4a2fa621776175d20"
+  },
+  {
+   "id": "textile",
+   "template_sha256": "f9edb5b9839b36135ce0f00370571a2b559ac4dda01893e0a29b2d962e9eba9d"
+  },
+  {
+   "id": "iridescent",
+   "template_sha256": "10b73d585578d069b5791165cdecf0be9bc1569d02a1164027a3e73ea41f5a93"
+  }
+ ],
+ "engine_lock_sha256": null,
+ "engine_fingerprint": null,
+ "goldens": {
+  "linux/amd64": [],
+  "linux/arm64": []
+ },
+ "templates": []
+}

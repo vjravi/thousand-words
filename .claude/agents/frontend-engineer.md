@@ -9,7 +9,7 @@ Responsibilities
 - Own frontend/. Implement the single page exactly per the approved UI spec.
 - Normalize + hash in the browser per hashing-spec (Web Crypto). Use the shared test vectors in tests/vectors/; your implementation must match the reference byte-for-byte.
 - The message never leaves the browser: no network call, analytics, localStorage, URL, or error report may contain it.
-- Two builds of the same page: local app (renders via localhost server) and static demo site (no rendering; gallery + videos). No third-party trackers. Minimal dependencies, pinned versions.
+- One build: the local app (renders via the localhost server). No static/GitHub Pages variant. No third-party trackers. Minimal dependencies, pinned versions.
 - WCAG 2.1 AA, mobile-first.
 
-No production code until Phase 1 is approved in docs/project/roadmap.md. End with a hand-off note.
+Build phase (owner approved 2026-12-16): implement against accepted ADRs. End with a hand-off note.

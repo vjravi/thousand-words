@@ -1,0 +1,42 @@
+<!-- ======================= 01 WRITE ======================= -->
+<section id="write" class="step step--write" aria-labelledby="write-h" tabindex="-1">
+  <div class="step__intro">
+    <p class="step__n mono" aria-hidden="true">01</p>
+    <h2 id="write-h"><span class="sr-only">Step 1: </span>Write your message</h2>
+    <p class="step__lead">Every letter, space and line break counts. Your message never leaves this device. Only its fingerprint is used.</p>
+  </div>
+  <div class="card step__body">
+    <label for="msg" class="field-label">Your message</label>
+    <textarea id="msg" rows="5" dir="auto" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false"
+      data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false"
+      placeholder="Write something for someone. Every letter, space and line break counts."
+      aria-describedby="msg-count msg-status spell-note"></textarea>
+    <div class="row row--between write__meta">
+      <p id="msg-count" class="counter"><span id="count-n">0</span> / 1000<span class="sr-only"> characters</span></p>
+      <div class="row">
+        <label class="check-inline"><input type="checkbox" id="spell"> Check spelling</label>
+        <button type="button" class="btn btn--quiet btn--sm" id="btn-clear">Clear message</button>
+      </div>
+    </div>
+    <p class="hint hint--small" id="spell-note">Spell check is off, so no text is sent to a spelling service.</p>
+    <div id="msg-status" class="msg-status"></div>
+
+    <div class="fp-panel" id="fp-panel">
+      <div class="row row--between">
+        <p class="fp-panel__label" id="fp-label">Fingerprint · SHA-256 · updates as you type</p>
+        <button type="button" class="btn btn--on-dark btn--sm" id="btn-copy-fp" disabled>Copy</button>
+      </div>
+      <p class="fp-panel__value mono" id="fp-value" aria-labelledby="fp-label"><span class="fp-empty">Your fingerprint will appear here as you type.</span></p>
+    </div>
+
+    <p class="privacy" id="privacy-note">Your message stays on this device. The art is made from its fingerprint by the engine running on your own computer.</p>
+    <details class="disclosure">
+      <summary>What's public?</summary>
+      <p>The fingerprint is printed on your artwork, so anyone who sees the print can read it. It can't be turned back into your message — but a short or common message (like "I love you" or a name) can be found by someone who guesses it and checks. For a message only the two of you know, make it longer and personal.</p>
+    </details>
+
+    <div class="row row--end next-row">
+      <button type="button" class="btn btn--accent" id="btn-continue">Continue to styles <span aria-hidden="true">↓</span></button>
+    </div>
+  </div>
+</section>

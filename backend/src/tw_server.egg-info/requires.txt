@@ -1,0 +1,7 @@
+starlette>=0.40
+uvicorn>=0.30
+
+[dev]
+pytest>=8
+httpx2>=2
+ruff>=0.6

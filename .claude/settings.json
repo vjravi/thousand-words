@@ -11,7 +11,9 @@
       "Bash(sam deploy:*)",
       "Bash(terraform apply:*)",
       "Bash(terraform destroy:*)",
-      "Bash(rm -rf /*)"
+      "Bash(rm -rf /*)",
+      "Bash(gh api *pages*)",
+      "Bash(gh workflow run *pages*)"
     ],
     "ask": [
       "Bash(aws:*)",

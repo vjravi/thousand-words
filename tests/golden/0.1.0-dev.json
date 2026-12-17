@@ -1,0 +1,183 @@
+{
+ "engine_version": "0.1.0-dev",
+ "hash_scheme": "hp1",
+ "generator": "stub",
+ "note": "PLACEHOLDER generator until ADR-0005. SHA-256 of output files; identical on every listed platform.",
+ "container": "engine/Dockerfile (python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64)",
+ "verified_on": [
+  "linux/amd64",
+  "linux/arm64"
+ ],
+ "timings_s": {
+  "linux/arm64": {
+   "preview:flow-field": 0.51,
+   "preview:color-field": 0.52,
+   "preview:marbling": 0.47,
+   "preview:ink-bloom": 1.25,
+   "preview:watercolor-wash": 0.81,
+   "preview:geometric": 0.11,
+   "preview:topographic": 0.22,
+   "preview:stained-glass": 0.32,
+   "preview:nebula": 0.66,
+   "preview:crystalline": 0.24,
+   "preview:textile": 0.23,
+   "preview:iridescent": 0.57,
+   "print:stained-glass": 11.87,
+   "print:marbling": 33.64
+  },
+  "linux/amd64": {
+   "preview:flow-field": 1.62,
+   "preview:color-field": 1.65,
+   "preview:marbling": 2.37,
+   "preview:ink-bloom": 4.71,
+   "preview:watercolor-wash": 20.32,
+   "preview:geometric": 0.54,
+   "preview:topographic": 1.3,
+   "preview:stained-glass": 1.23,
+   "preview:nebula": 2.94,
+   "preview:crystalline": 1.23,
+   "preview:textile": 0.8,
+   "preview:iridescent": 2.87,
+   "print:stained-glass": 28.95,
+   "print:marbling": 33.37
+  }
+ },
+ "cases": [
+  {
+   "kind": "preview",
+   "message_hash": "5396c1087473aacc66dd24c6a4cd547eeb164ab5935166c7f184c45a97268bf0",
+   "demo_message": "hashprint demo 1",
+   "style_id": "flow-field",
+   "sha256": {
+    "base.png": "0cfb8d4561e3c4f0470d4c0819346f248ac1e9b4652f2ae348634bbe0885f792"
+   }
+  },
+  {
+   "kind": "preview",
+   "message_hash": "5396c1087473aacc66dd24c6a4cd547eeb164ab5935166c7f184c45a97268bf0",
+   "demo_message": "hashprint demo 1",
+   "style_id": "color-field",
+   "sha256": {
+    "base.png": "187c18bf02acea23da8a32a1e77e83e467bf4608b80787067d199bf25a8ede60"
+   }
+  },
+  {
+   "kind": "preview",
+   "message_hash": "5396c1087473aacc66dd24c6a4cd547eeb164ab5935166c7f184c45a97268bf0",
+   "demo_message": "hashprint demo 1",
+   "style_id": "marbling",
+   "sha256": {
+    "base.png": "b70ed3a44c5824fd22191e7de7640bec0bf98575be036fdc01a7f18cd800ef27"
+   }
+  },
+  {
+   "kind": "preview",
+   "message_hash": "5396c1087473aacc66dd24c6a4cd547eeb164ab5935166c7f184c45a97268bf0",
+   "demo_message": "hashprint demo 1",
+   "style_id": "ink-bloom",
+   "sha256": {
+    "base.png": "21745307cc752953d31ef433866deedd945e4f51d8aaa54f6fcd6285ceb4fd53"
+   }
+  },
+  {
+   "kind": "preview",
+   "message_hash": "5396c1087473aacc66dd24c6a4cd547eeb164ab5935166c7f184c45a97268bf0",
+   "demo_message": "hashprint demo 1",
+   "style_id": "watercolor-wash",
+   "sha256": {
+    "base.png": "8cd7821f27b1169d095775891a58c0de105dd7215379879a9fe17611732235eb"
+   }
+  },
+  {
+   "kind": "preview",
+   "message_hash": "5396c1087473aacc66dd24c6a4cd547eeb164ab5935166c7f184c45a97268bf0",
+   "demo_message": "hashprint demo 1",
+   "style_id": "geometric",
+   "sha256": {
+    "base.png": "ef067a130fff8e7dd221461693ef99ca80d1d1ba2f269faa626561d137c9d5fe"
+   }
+  },
+  {
+   "kind": "preview",
+   "message_hash": "5396c1087473aacc66dd24c6a4cd547eeb164ab5935166c7f184c45a97268bf0",
+   "demo_message": "hashprint demo 1",
+   "style_id": "topographic",
+   "sha256": {
+    "base.png": "6552aa238b7c8593d92f46ffe3fe26a70ec1156a0a8ccf1c49c695774365f4aa"
+   }
+  },
+  {
+   "kind": "preview",
+   "message_hash": "5396c1087473aacc66dd24c6a4cd547eeb164ab5935166c7f184c45a97268bf0",
+   "demo_message": "hashprint demo 1",
+   "style_id": "stained-glass",
+   "sha256": {
+    "base.png": "3de8c51c2711196a0c74e3754902c1a4bd486fda35af8d3220275fa9b955c547"
+   }
+  },
+  {
+   "kind": "preview",
+   "message_hash": "5396c1087473aacc66dd24c6a4cd547eeb164ab5935166c7f184c45a97268bf0",
+   "demo_message": "hashprint demo 1",
+   "style_id": "nebula",
+   "sha256": {
+    "base.png": "ed2a370caebbf48fc9756295c932fedcbe4a5c3f43645254962377d2858bc75a"
+   }
+  },
+  {
+   "kind": "preview",
+   "message_hash": "5396c1087473aacc66dd24c6a4cd547eeb164ab5935166c7f184c45a97268bf0",
+   "demo_message": "hashprint demo 1",
+   "style_id": "crystalline",
+   "sha256": {
+    "base.png": "e6450c05a41d4c46a597ef2715c51801e78b3efb4ef338d90c48ee6c536d635d"
+   }
+  },
+  {
+   "kind": "preview",
+   "message_hash": "5396c1087473aacc66dd24c6a4cd547eeb164ab5935166c7f184c45a97268bf0",
+   "demo_message": "hashprint demo 1",
+   "style_id": "textile",
+   "sha256": {
+    "base.png": "ae075532f6a6d6b9c4d4b6bbaf678b87801fb050d0715df6ef8920c780ed8ad9"
+   }
+  },
+  {
+   "kind": "preview",
+   "message_hash": "5396c1087473aacc66dd24c6a4cd547eeb164ab5935166c7f184c45a97268bf0",
+   "demo_message": "hashprint demo 1",
+   "style_id": "iridescent",
+   "sha256": {
+    "base.png": "3e485ae71348913b945d8dd753c4b4559996be06ee42eddf54d392f5c47f6db1"
+   }
+  },
+  {
+   "kind": "print",
+   "message_hash": "5396c1087473aacc66dd24c6a4cd547eeb164ab5935166c7f184c45a97268bf0",
+   "demo_message": "hashprint demo 1",
+   "style_id": "stained-glass",
+   "sha256": {
+    "base.png": "3de8c51c2711196a0c74e3754902c1a4bd486fda35af8d3220275fa9b955c547",
+    "screen.png": "ca00477a65c40b3bcf23ca582205b534ca632385a2777d816a825036beb390dc",
+    "sheet-10x12.pdf": "4a600c2c600c7f177a7f0a4608d96110a335cb2016d2e3a00e1b44d319969740",
+    "sheet-10x12.png": "54cd8b93c7658e2392230b562188e15d5b9dcf8362763996ee1e5c71a644d192",
+    "sheet-8x10.pdf": "c2e1e50802d4590a2be2f99e269f6cd8892955783220febe53f1256e1f5fe131",
+    "sheet-8x10.png": "4f6c155623345545db13a96e854e0c751c5f3348ecf169cb58ccb643f8df2b67"
+   }
+  },
+  {
+   "kind": "print",
+   "message_hash": "abe9888e0a9df466202db83d2a205547b1b18d02c5b25f7ab05894260318555d",
+   "demo_message": "hashprint demo 2",
+   "style_id": "marbling",
+   "sha256": {
+    "base.png": "99c02cef51a736e966796567590f1898e57540af4bb33a49762cf936737c6540",
+    "screen.png": "410ddc2742c5819dfa56c07552f0dda2ba8832a74b69b5f797a470a85befeae3",
+    "sheet-10x12.pdf": "339b301876a25f6e78e086ceb4f36bafe37a984533e382e8d119da5d0e24f531",
+    "sheet-10x12.png": "ed2c333554b3633c20b35cf097cdebe139295f591d1ec70848939274f8935255",
+    "sheet-8x10.pdf": "0188645971cdf164ff46ce43747883cef47192afc09c0aad3896d0935781431a",
+    "sheet-8x10.png": "ebd64c25d72253e465c72afc4c5627e6dacfa32396c4f2b0e9c9199246e3f96e"
+   }
+  }
+ ]
+}

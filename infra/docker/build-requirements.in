@@ -1,0 +1,5 @@
+# Build-time only: PEP 517 backend for installing tw_engine and tw_server without network.
+# Must match engine/pyproject.toml [build-system]. Compile with:
+#   uv pip compile infra/docker/build-requirements.in --generate-hashes --universal --python-version 3.12 \
+#     -o infra/docker/build-requirements.lock
+setuptools==84.2.1

@@ -10,7 +10,7 @@ Only the owner approves phase gates and ADRs marked "Accepted".
 | architect | System design, ADRs, specs, stack & model decisions | `docs/architecture/`, `docs/adr/` | code dirs |
 | ui-designer | Single-page UX, style grid, print layout | `docs/design/`, `spikes/ui-*` | engine/backend |
 | ml-engineer | Deterministic diffusion pipeline, styles, goldens | `engine/`, `spikes/model-*`, `tests/golden/` | frontend/backend |
-| backend-engineer | Local server, CLI, Dockerfile/compose, CI, Pages deploy | `backend/`, `infra/` | engine internals |
+| backend-engineer | Local server, CLI, Dockerfile/compose, CI (no Pages) | `backend/`, `infra/` | engine internals |
 | frontend-engineer | Single page, in-browser hashing | `frontend/` | backend/engine |
 | tester | Test strategy & test code, runs suites | `tests/` (except goldens), `docs/reviews/test-*` | product code |
 | reviewer | Reviews diffs/docs against guardrails & requirements | `docs/reviews/` only | everything else |

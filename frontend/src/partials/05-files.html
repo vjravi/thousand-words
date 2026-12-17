@@ -1,0 +1,61 @@
+<!-- ======================= 05 PRINT FILES ======================= -->
+<section id="files" class="step step--files card reveal" aria-labelledby="files-h" tabindex="-1">
+  <div class="files__head">
+    <div>
+      <p class="step__n mono" aria-hidden="true">05</p>
+      <h2 id="files-h"><span class="sr-only">Step 5: </span>Print files</h2>
+      <p class="step__lead" id="files-lead">300 dpi PNG and PDF for any print shop or your own printer. Confirm your message in step 04 to unlock them.</p>
+    </div>
+    <div class="files__locked" id="files-locked" aria-hidden="true">
+      <div class="dl-ghost">8×10 in<span>2400×3000 px</span></div>
+      <div class="dl-ghost">10×12 in<span>3000×3600 px</span></div>
+    </div>
+  </div>
+
+  <div id="print-progress" class="progress" hidden>
+    <p class="hint">About 1–3 minutes on a laptop. You can keep this tab in the background.</p>
+    <p class="hint" id="print-queue" hidden></p>
+    <ol class="stages" id="stages"></ol>
+    <div class="bar" role="progressbar" id="print-bar" aria-label="Making print files" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar__fill" id="print-fill"></div></div>
+    <div class="row row--between"><span class="hint" id="print-elapsed">0 s</span><button type="button" class="btn btn--quiet" id="btn-print-cancel">Cancel</button></div>
+  </div>
+
+  <div id="print-error" class="callout callout--error" role="alert" tabindex="-1" hidden></div>
+
+  <div id="print-done" class="done" hidden>
+    <h3 id="done-h" tabindex="-1">Your print files are ready.</h3>
+    <p class="done__summary" id="done-summary"></p>
+    <p class="callout callout--warn" id="done-stale" hidden></p>
+    <div class="done__grid">
+      <div>
+        <div class="seg" role="group" aria-label="Sheet size">
+          <button type="button" class="seg__btn" id="sheet-8" aria-pressed="true">8×10 in</button>
+          <button type="button" class="seg__btn" id="sheet-10" aria-pressed="false">10×12 in</button>
+        </div>
+        <figure class="sheet-wrap">
+          <div class="sheet" id="sheet" data-size="8">
+            <div class="sheet__art" id="sheet-art"></div>
+            <div class="sheet__strip mono"><p id="strip-1"></p><p id="strip-2"></p></div>
+          </div>
+          <figcaption class="hint" id="sheet-cap">8×10 in sheet: 8×8 in art on top, 2 in strip below. The bottom strip carries the fingerprint, style and engine version, so anyone can verify the print.</figcaption>
+        </figure>
+      </div>
+      <div>
+        <ul class="downloads" id="downloads"></ul>
+        <details class="disclosure">
+          <summary>Print tips</summary>
+          <p>Print at 100 % / "Actual size", not "Fit to page". Use matte photo paper for best colour. If your printer adds a white border, that's fine — the strip stays readable.</p>
+        </details>
+        <p class="support-line">Made something you love? You can <a href="#support">support this project</a> — it's free and always will be.</p>
+        <button type="button" class="btn btn--quiet" id="btn-again">Make another</button>
+      </div>
+    </div>
+  </div>
+
+  <details class="disclosure verify" id="verify">
+    <summary>Verify a print</summary>
+    <label class="field-label" for="verify-in">Fingerprint from the print's strip</label>
+    <input id="verify-in" class="input mono" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="verify-out">
+    <p id="verify-out" class="msg-status" aria-live="polite"></p>
+  </details>
+</section>

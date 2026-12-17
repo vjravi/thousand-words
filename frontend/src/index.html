@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' blob: data:; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="tw-variant" content="server">
+<meta name="color-scheme" content="light">
+<title>Thousand Words</title>
+<link rel="preload" href="assets/fonts/inter/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk/SpaceGrotesk-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/steps.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/motion.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#write">Skip to your message</a>
+
+<!-- ======================= HERO (dark) ======================= -->
+<header class="hero">
+  <div class="wrap hero__top">
+    <p class="wordmark">THOUSAND WORDS</p>
+    <nav aria-label="Main" class="nav">
+      <a href="#how">How it works</a>
+      <a href="#write">Make one</a>
+      <a href="#styles">Styles</a>
+      <a href="#run">Run it yourself</a>
+      <a href="#support" class="nav__pill">Support</a>
+    </nav>
+  </div>
+  <div class="wrap hero__body">
+    <div class="hero__text">
+      <p class="eyebrow mono">SHA-256 → ABSTRACT ART → 300 DPI PRINT</p>
+      <h1 class="hero__title">Thousand<br>Words</h1>
+      <p class="hero__pitch">Write a message for someone. Its fingerprint paints a picture no other message can make. Change one character, and the picture changes completely.</p>
+      <div class="hero__ctas">
+        <a href="#write" class="btn btn--coral" data-advance="write">Write your message</a>
+        <a href="#run" class="btn btn--ghost mono">docker compose up</a>
+      </div>
+      <p class="hero__note">The prints on the right are <span class="tag tag--sample">Sample</span> templates made from a demo message, not yours.</p>
+    </div>
+    <div class="hero__prints" id="hero-prints" aria-label="Three sample prints made from a demo message" role="group">
+      <!-- filled by ui/samples.js -->
+    </div>
+  </div>
+</header>
+
+<div class="wrap banners" id="banners">
+  <div id="banner-nocrypto" class="callout callout--error" role="alert" hidden>
+    <span class="callout__icon" aria-hidden="true">!</span>
+    <span>This browser can't compute fingerprints. Please use a current version of Firefox, Chrome, Edge or Safari.</span>
+  </div>
+  <div id="banner-offline" class="callout callout--error" hidden>
+    <span class="callout__icon" aria-hidden="true">!</span>
+    <span>Can't reach the engine on your computer. Is "docker compose up" still running?</span>
+    <button type="button" class="btn btn--quiet btn--sm" id="btn-retry-info">Try again</button>
+  </div>
+  <div id="banner-firstrun" class="callout callout--info" hidden>
+    <p id="firstrun-text">First run: downloading the art model (0 %). This happens once.</p>
+    <div class="bar" role="progressbar" aria-label="Model download" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="firstrun-bar"><div class="bar__fill" id="firstrun-fill"></div></div>
+  </div>
+  <div id="banner-worker" class="callout callout--info" hidden>
+    <span>Starting the art engine… this can take a minute.</span>
+  </div>
+</div>
+
+<!-- ======================= HOW IT WORKS ======================= -->
+<section id="how" class="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h" class="sr-only">How it works</h2>
+    <ol class="how__grid">
+      <li class="how__item">
+        <svg width="40" height="40" viewBox="0 0 24 24" class="how__icon" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg>
+        <div><h3>You write</h3><p>A note, a vow, an inside joke. It stays in your browser. Nothing is uploaded.</p></div>
+      </li>
+      <li class="how__item">
+        <svg width="40" height="40" viewBox="0 0 24 24" class="how__icon" aria-hidden="true" focusable="false"><path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"/></svg>
+        <div><h3>SHA-256 fingerprints it</h3><p>256 bits that only this exact message produces. The art engine uses them as its only source of randomness.</p></div>
+      </li>
+      <li class="how__item">
+        <svg width="40" height="40" viewBox="0 0 24 24" class="how__icon" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M7 15c3-4 6 2 10-3"/><circle cx="9" cy="8" r="2"/></svg>
+        <div><h3>The same picture, every time</h3><p>The same message and style always give the same print. The fingerprint is printed on it, so anyone can check.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<main id="main" class="wrap main">
+<!--#include partials/01-write.html-->
+<!--#include partials/try.html-->
+<!--#include partials/02-styles.html-->
+<div class="duo">
+<!--#include partials/03-preview.html-->
+<!--#include partials/04-confirm.html-->
+</div>
+<!--#include partials/05-files.html-->
+</main>
+
+<!--#include partials/footer.html-->
+
+<div class="sr-only" aria-live="polite" id="live-polite"></div>
+<div class="sr-only" aria-live="assertive" id="live-assert"></div>
+</body>
+</html>

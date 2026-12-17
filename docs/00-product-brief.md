@@ -22,9 +22,10 @@ Run it: `docker compose up`, open http://localhost:PORT.
 A "Support this project" link is visible but never blocks anything.
 
 ## Public presence (no running servers required)
-- Static site (GitHub Pages): demo videos, gallery of all styles, in-browser hash calculator, verify page,
+- No GitHub Pages site (owner, 2026-12-16). The repo README carries the demo videos, a style gallery
+  (template images), install instructions and donation links. Previously planned site contents:
   install instructions, donation links.
-- Free live demo on Hugging Face Spaces (Docker Space, same image), queued and rate-limited, may sleep.
+- No hosted live demo in v1 (Hugging Face Spaces on CPU need a paid plan) — videos show the app running.
 
 ## Decisions so far (owner, 2026-12-16)
 | Topic | Decision |
@@ -38,7 +39,11 @@ A "Support this project" link is visible but never blocks anything.
 | Preview | Free preview of own image (OQ-2) |
 | Max message length | 1000 characters (OQ-5) |
 | Monetization | Donations only; no payments in code (OQ-2a) |
-| Demo | Videos + GitHub Pages site + free Hugging Face Space (OQ-14) |
+| Demo | Videos + README gallery in v1; GitHub Pages project page + personal-site card after v1 (roadmap phase 6) |
+| Platforms | Byte-identical output on Linux/Windows (amd64) **and** Apple Silicon (arm64) — required (OQ-8) |
+| Print formats | PNG (canonical) + PDF (OQ-9) |
+| License | Apache-2.0 code; no Stability Community License models (OQ-13) |
+| Local URL | http://localhost:7860 |
 | Stack | Architect agent to decide (ADR-0006 pending) |
 
 ## Non-goals (v1)

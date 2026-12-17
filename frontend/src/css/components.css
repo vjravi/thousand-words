@@ -1,0 +1,48 @@
+/* Callouts, progress, spinner, stages, segmented control, sheet preview, disclosures. */
+.callout { border-radius: var(--radius-ctl); padding: 14px 16px; line-height: 1.5; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.callout:focus { outline: none; }
+.callout:focus-visible { outline: 3px solid var(--accent); }
+.callout--warn { background: var(--warn-bg); color: var(--warn); display: block; }
+.callout--error { background: var(--err-bg); color: var(--err); border: 1px solid #E8B4B0; }
+.callout--info { background: var(--info-bg); color: var(--ink); display: block; }
+.callout__icon {
+  flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--err); color: #FFFFFF;
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+}
+.callout--error > span:not(.callout__icon) { flex: 1 1 200px; }
+.callout .btn { flex: none; }
+
+.bar { height: 10px; background: var(--border); border-radius: 999px; overflow: hidden; margin: 10px 0; }
+.bar__fill { height: 100%; width: 100%; background: var(--accent); transform-origin: left center; transform: scaleX(0); transition: transform 0.3s ease; }
+
+.spinner {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 3px solid var(--border); border-top-color: var(--accent); animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.progress { display: flex; flex-direction: column; gap: 8px; }
+.stages { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.stages li { color: var(--muted); padding-left: 28px; position: relative; }
+.stages li::before { content: "○"; position: absolute; left: 4px; }
+.stages li.is-active { color: var(--ink); font-weight: 600; }
+.stages li.is-active::before { content: "●"; color: var(--accent); }
+.stages li.is-done { color: var(--ok); }
+.stages li.is-done::before { content: "✓"; }
+
+.seg { display: inline-flex; border: 1px solid var(--field-border); border-radius: var(--radius-ctl); overflow: hidden; margin-bottom: 12px; }
+.seg__btn { min-height: 44px; padding: 8px 16px; border: 0; background: var(--surface); cursor: pointer; font-weight: 600; color: var(--ink); }
+.seg__btn[aria-pressed="true"] { background: var(--ink); color: #FFFFFF; }
+.seg__btn + .seg__btn { border-left: 1px solid var(--field-border); }
+
+.sheet-wrap { margin: 0; }
+.sheet { background: #FFFFFF; border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(21, 23, 43, 0.12); width: 100%; max-width: 320px; aspect-ratio: 4 / 5; display: flex; flex-direction: column; }
+.sheet[data-size="10"] { aspect-ratio: 5 / 6; }
+.sheet__art { aspect-ratio: 1 / 1; width: 100%; background: var(--soft); overflow: hidden; }
+.sheet__art > img { width: 100%; height: 100%; object-fit: cover; }
+.sheet__strip { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 6.25%; font-size: 7px; line-height: 1.5; color: #333333; overflow-wrap: anywhere; }
+.sheet-wrap figcaption { margin-top: 10px; }
+
+.disclosure { margin-top: 12px; }
+.disclosure > summary { cursor: pointer; color: var(--accent); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.disclosure > p { margin-top: 6px; color: var(--muted-2); line-height: 1.6; }

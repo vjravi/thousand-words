@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tw-engine"
+version = "0.1.0.dev0"   # Python package version; the pixel-defining id is tw_engine.ENGINE_VERSION
+description = "Thousand Words deterministic engine: message_hash + style -> base image -> print sheets (PNG/PDF)"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+# Exact pins live in requirements.lock (hashed). These ranges only stop accidental installs of
+# a different major; canonical renders must use the lock (ADR-0006 D4).
+dependencies = [
+    "numpy==2.5.5",
+    "pillow==13.0.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[tool.setuptools]
+# src layout. The vendored strip font lives in engine/assets/ (ADR-0006 D5) and is shipped
+# inside the wheel as the data-only package tw_engine._assets so a non-editable install finds it.
+package-dir = { "" = "src", "tw_engine._assets" = "assets" }
+packages = [
+    "tw_engine",
+    "tw_engine.pipeline",
+    "tw_engine.styles",
+    "tw_engine._assets",
+]
+include-package-data = false
+
+[tool.setuptools.package-data]
+"tw_engine._assets" = ["fonts/*.ttf", "fonts/OFL.txt", "fonts/README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

@@ -15,11 +15,11 @@ IDs are referenced by tasks, tests, and reviews.
 - **FR-8** Same (hash, style, engine version) always produces byte-identical deliverables on the canonical environment.
 - **FR-9** CLI: `render`, `preview`, `hash`, `verify` (does a file match message+style?), `verify-engine` (does
   this machine reproduce the goldens?).
-- **FR-10** Static demo site: videos, style gallery, in-browser hash calculator + verify, install guide, donation links.
-- **FR-11** Free live demo on Hugging Face Spaces (Docker, same image), queued and rate-limited; only the hash is sent; the project must work fully without it.
+- **FR-10** ~~Static demo site~~ — no GitHub Pages (owner, 2026-12-16). README: videos, style gallery, install guide, donation links. Hash calculator + verify live in the local app.
+- **FR-11** ~~Hosted live demo~~ — dropped for v1 (HF Spaces need a paid plan); revisit later.
 
 ## Non-functional
-- **NFR-1 Determinism**: golden tests pass byte-exact in the official container on the canonical arch, in CI.
+- **NFR-1 Determinism**: golden tests pass byte-exact in the official container on **both linux/amd64 and linux/arm64** (Apple Silicon), in CI (free GitHub runners have both).
 - **NFR-2 Privacy**: locally the message never leaves the machine; in any hosted demo only the hash is sent.
 - **NFR-3 Performance**: print render ≤ 3 min on a 4-core laptop CPU with 16 GB RAM; preview ≤ 30 s.
 - **NFR-4 Cost**: project running cost ≈ $0/month (domain optional); see cost model.

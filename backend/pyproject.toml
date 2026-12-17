@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tw-server"
+version = "0.1.0"
+description = "Thousand Words local server + CLI: wraps tw_engine, receives only message_hash + style_id."
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+# Server-only dependencies. Pinned with hashes in requirements.lock (ADR-0006 D4).
+# Pixel-affecting deps (torch, Pillow, numpy, ...) belong to engine/requirements.lock, never here.
+dependencies = [
+    "starlette>=0.40",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "httpx2>=2", "ruff>=0.6"]
+
+[project.scripts]
+tw = "tw_server.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["S101", "S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B"]

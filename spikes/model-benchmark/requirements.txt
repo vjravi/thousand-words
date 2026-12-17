@@ -1,0 +1,11 @@
+# Spike S-1 top-level pins (full resolved lock: requirements.lock.<arch>.txt, generated in-container)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu
+diffusers==0.43.0
+transformers==5.27.1
+peft==0.22.0
+accelerate==1.16.0
+safetensors==0.8.0
+pillow==13.0.0
+numpy==2.5.5
+psutil==7.2.2

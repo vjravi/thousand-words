@@ -30,6 +30,18 @@ Generator at **768×768** → **Real-ESRGAN 4×** → 3072 px → Lanczos down t
 Primary candidates: SD 2.1-768 with a few-step distillation, or SD-Turbo at 512 → 6× (if quality holds).
 Abstract styles are forgiving, which is why small CPU models are acceptable here.
 
+## Notes from T-04 / ADR-0006 (checked 2026-12-16)
+- `huggingface.co/stabilityai/stable-diffusion-2-1` returns 401, and HF forum users report the SD 2.x (and
+  earlier SD 1.5) official repos were removed
+  (https://discuss.huggingface.co/t/error-404-https-huggingface-co-stabilityai-stable-diffusion-2/170425).
+  ADR-0005 must name weight sources that exist today, plus at least one mirror. Identity is the SHA-256 in the
+  manifest, not the URL.
+- Stability AI Community License (SD-Turbo, SDXL-Turbo) passes a US$1M revenue cap, commercial registration
+  and a "Powered by Stability AI" notice on to every user (https://stability.ai/community-license-agreement).
+  Prefer OpenRAIL-family or permissive weights unless the owner signs off (ADR-0006 D8, OQ-13).
+- HF free CPU Basic is confirmed as 2 vCPU / 16 GB / 50 GB ephemeral disk, but Docker Spaces now need a paid
+  plan (ADR-0006 D7). The 2-vCPU measurement is still useful for slow laptops.
+
 ## Spike S-1 deliverables (spikes/model-benchmark/)
 For each candidate in Docker (x86_64 and arm64, and with `--cpus=2 --memory=16g` to mimic the HF free Space):
 - wall time per stage (cold + warm), peak RSS, image size of container

@@ -14,4 +14,4 @@ Responsibilities
 - Record measurements (time, RAM, container size, determinism results) in a spike report for the PM's cost model.
 - Download models only from their official sources; record license + URL + SHA-256.
 
-Everything runs in Docker (CPU). Never commit weights. During the Design phase, code only in spikes/. Do not create cloud resources. End with a hand-off note.
+Everything runs in Docker (CPU). Never commit weights. Product code goes in engine/; spikes stay in spikes/ and are never imported. Do not create cloud resources. End with a hand-off note.

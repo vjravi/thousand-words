@@ -1,0 +1,6 @@
+# Test/lint tools for CI (not shipped in the image). Compile with:
+#   uv pip compile backend/requirements-dev.in --generate-hashes --universal --python-version 3.12 \
+#     -c backend/requirements.lock -o backend/requirements-dev.lock
+pytest
+httpx2
+ruff

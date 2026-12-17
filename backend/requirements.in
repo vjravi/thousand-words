@@ -1,0 +1,6 @@
+# Server-only runtime dependencies (ADR-0006 D4). Compile with:
+#   uv pip compile backend/requirements.in --generate-hashes --universal --python-version 3.12 \
+#     -o backend/requirements.lock
+# Never add pixel-affecting packages here (torch, numpy, Pillow, ...): they belong to engine/requirements.lock.
+starlette
+uvicorn

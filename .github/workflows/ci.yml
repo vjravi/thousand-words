@@ -1,0 +1,111 @@
+# CI (ADR-0006 D6). Free GitHub-hosted standard runners only (public repo). No publishing, no deploys,
+# no Pages (owner decision 2026-12-16; G8). Nothing here pushes images or creates resources.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PIP_DEFAULT_TIMEOUT: "180"
+  PIP_RETRIES: "10"
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12" }
+      - name: Install lint tools (hashed lock)
+        run: pip install --require-hashes --no-deps -r backend/requirements-dev.lock
+      - name: Ruff (backend)
+        working-directory: backend
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Ruff (infra scripts)
+        run: |
+          ruff check --line-length 110 infra/scripts
+          ruff format --check --line-length 110 infra/scripts
+      - name: Lock files pinned + hashed, no engine/backend overlap drift
+        run: python infra/scripts/check_locks.py
+
+  backend-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: "3.12" }
+      - name: Install locked deps (server, dev, engine, build backend)
+        run: |
+          pip install --require-hashes --no-deps \
+            -r backend/requirements.lock -r backend/requirements-dev.lock \
+            -r engine/requirements.lock -r infra/docker/build-requirements.lock
+          pip install --no-deps --no-index --no-build-isolation ./engine ./backend
+          pip check
+      - name: Backend tests (fake engine + real tw_engine integration + privacy)
+        working-directory: backend
+        run: python -m pytest -p no:cacheprovider
+
+  engine-tests:
+    # Engine unit + golden tests inside the engine's canonical container (engine/Dockerfile, ml-engineer).
+    # Both arches are blocking: the owner requires Apple Silicon (arm64) to reproduce amd64 (OQ-8).
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Build engine test image
+        run: docker build -t tw-engine-test engine
+      - name: Run engine tests (goldens mounted read-only)
+        run: docker run --rm -v "$PWD/tests/golden:/opt/tests/golden:ro" tw-engine-test
+
+  image:
+    # The product image (infra/docker/Dockerfile), built natively per arch. Not pushed anywhere.
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 60
+    steps:
+      - name: Free disk space (14 GB runner SSD; torch-era images are large)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h /
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Build app image
+        run: docker build -f infra/docker/Dockerfile -t thousand-words:ci .
+      - name: Smoke test (health, Host allow-list, preview job, privacy of logs/files)
+        run: infra/scripts/smoke_image.sh thousand-words:ci
+      - name: Golden check inside the built image (placeholder)
+        # `tw verify-engine` renders the manifest goldens in this image. Until the engine supports it, the
+        # command exits 2 ("not yet available") and this step only reports that.
+        run: |
+          set +e
+          docker run --rm thousand-words:ci tw verify-engine
+          rc=$?
+          if [ "$rc" = "2" ]; then
+            echo "::notice::tw verify-engine not available yet; golden check in the app image skipped"
+            exit 0
+          fi
+          exit "$rc"

@@ -16,6 +16,6 @@ Always check
 - G4/G6: non-abstract prompt terms, artist/brand names, unlicensed weights or fonts.
 - G5/G7/G8/G10: payment/paywall code (forbidden), secrets, anything adding recurring cost, committed weights,
   license compatibility, server not bound to localhost, missing rate limits on hosted demo.
-- Design phase: production code outside spikes/ is a blocker.
+- Production code that contradicts an accepted ADR, or imports from spikes/, is a blocker.
 
 Do not edit any file other than your review. Be specific; no vague style nits.

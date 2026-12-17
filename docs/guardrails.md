@@ -53,6 +53,8 @@ Old schemes keep working.
 - No agent creates, modifies or deletes cloud resources, publishes packages/images, or makes purchases without
   explicit owner approval.
 - Any hosted demo must be rate-limited and must not be required for the project to work.
+- **GitHub Pages only in roadmap phase 6** (owner, 2026-12-16): a project page after v1 + video demo. Until the
+  owner starts phase 6, do not create, enable or deploy Pages or add a Pages workflow. The owner deploys it.
 
 ## G10 — Open-source hygiene
 - Every file is compatible with the project license (OQ-13). Third-party code/assets listed in THIRD_PARTY.md.
@@ -62,7 +64,7 @@ Old schemes keep working.
 - Local server binds to 127.0.0.1 by default.
 
 ## G9 — Process
-- Design phase: no production code. Spikes only in `spikes/`.
+- Build phase (approved 2026-12-16): production code only against accepted ADRs; spike code is never imported.
 - Each agent edits only its owned paths (see agent-workflow.md). Reviewer and tester do not fix code they
   review; they file findings/tasks.
 - Decisions that are expensive to reverse get an ADR in `docs/adr/`.

@@ -11,12 +11,12 @@ Server-side diffusion rendering is the only significant running cost, and paymen
 1. **Open source** (license chosen in OQ-13). Public GitHub repo.
 2. **Local-first engine, distributed as Docker**: the canonical way to make an image is to run the official
    container image (GHCR) on your own machine via `docker compose up`. A local web UI (the single page) talks to a local server on `localhost`.
-3. **Public demo = static site** on GitHub Pages: demo videos, pre-rendered gallery of all styles,
+3. ~~**Public demo = static site** on GitHub Pages~~ — **dropped (owner, 2026-12-16): no GitHub Pages.** Demo = videos
+   + gallery in the README. Original plan: demo videos, pre-rendered gallery of all styles,
    in-browser hash calculator, and a "verify" page. No server-side rendering.
-4. **Free live demo on Hugging Face Spaces** (owner, 2026-12-16): a Docker Space running the *same* official
-   image on the free CPU tier (verify current limits; historically 2 vCPU / 16 GB RAM, sleeps when idle).
-   Serves our own single page, so hashing stays in the browser and only the hash reaches the Space.
-   Rate-limited, queued, may be slow; never required for the project to work.
+4. **No hosted live demo in v1** (owner, 2026-12-16): Hugging Face Docker/Gradio Spaces on CPU now require a
+   paid PRO plan ($9/mo, checked 2026-12-16 at https://huggingface.co/docs/hub/spaces-overview), which breaks
+   the $0 target. Demo = videos + README gallery (no GitHub Pages). The Space design (ADR-0006 D7) is parked.
 5. **Support** via donation links only (GitHub Sponsors / Buy Me a Coffee / Open Collective). No payment
    processing, credits, or accounts in the codebase.
 6. **No AWS in v1.** Lambda/S3 design is parked as a possible future "hosted" mode.

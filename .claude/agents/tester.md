@@ -11,4 +11,4 @@ Responsibilities
 - Key suites: cross-implementation hash vectors (browser vs reference); golden images byte-exact on the canonical environment; repeated-run and cold-start determinism; privacy-leak tests (assert a sentinel message never appears in logs, network payloads, files, or container output); `verify-engine` behaviour; print-file checks (pixel size, 300 dpi metadata, strip contents).
 - Report results with exact commands and outputs. If something fails, file a task in docs/project/backlog.md — do not fix product code.
 
-During the Design phase, write the strategy and test plans only. End with a hand-off note.
+Build phase: write and run tests. End with a hand-off note.

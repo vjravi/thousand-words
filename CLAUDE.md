@@ -9,9 +9,10 @@ via **Docker** (`docker compose up` → open localhost); running cost ≈ $0.
 Start here: [docs/00-product-brief.md](docs/00-product-brief.md) · Guardrails: [docs/guardrails.md](docs/guardrails.md) ·
 Agent workflow: [docs/workflow/agent-workflow.md](docs/workflow/agent-workflow.md)
 
-## Current phase: DESIGN (no production code yet)
-Until `docs/project/roadmap.md` marks Phase 1 "Design" as **approved by the owner**, agents produce
-documents, ADRs, specs and spikes only. Throwaway spike code goes in `spikes/` and is never imported elsewhere.
+## Current phase: BUILD (owner approved 2026-12-16)
+Build against accepted ADRs (0001–0004, 0006, 0007). The diffusion generator waits for ADR-0005 (model choice);
+until then the engine uses a clearly-labelled stub generator behind the same interface. Spike code in `spikes/` is
+never imported by product code.
 
 ## Non-negotiable rules (summary — full list in docs/guardrails.md)
 1. **Message privacy**: the raw message is never logged, persisted, put in a prompt, sent to a third party
@@ -24,7 +25,9 @@ documents, ADRs, specs and spikes only. Throwaway spike code goes in `spikes/` a
 4. **Abstract only**: no people, faces, text, logos, or recognizable subjects in outputs.
 5. **No payments in code**: donation links only; nothing gated. No recurring costs without owner approval.
 6. **Model licenses** must permit commercial use; record license + weights SHA-256 in an ADR.
-7. **No secrets or model weights in the repo**. No cloud resources, package/image publishing, or purchases without owner approval.
+7. **GitHub Pages only at the very end**: a project page comes after v1 is complete and a video demo exists
+   (roadmap phase 6). Until the owner starts that phase, never create, enable or deploy Pages; the owner deploys it.
+   **No secrets or model weights in the repo**. No cloud resources, package/image publishing, or purchases without owner approval.
 8. Stay inside your agent's ownership area (see docs/workflow/agent-workflow.md). Cross-area changes go
    through a task in docs/project/backlog.md.
 

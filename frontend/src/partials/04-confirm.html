@@ -1,0 +1,31 @@
+<!-- ======================= 04 CONFIRM ======================= -->
+<section id="confirm" class="step step--confirm reveal" aria-labelledby="confirm-h" tabindex="-1">
+  <p class="step__n mono" aria-hidden="true">04</p>
+  <h2 id="confirm-h"><span class="sr-only">Step 4: </span>Confirm</h2>
+  <div class="card confirm">
+    <p class="hint" id="confirm-needs">Write a message and choose a style first.</p>
+    <div id="confirm-body" class="confirm__body" hidden>
+      <div>
+        <p class="field-label field-label--muted" id="exact-label">Your message, exactly as it will be fingerprinted</p>
+        <div class="exact" id="exact" dir="auto" role="textbox" aria-readonly="true" aria-multiline="true" aria-labelledby="exact-label" tabindex="0"></div>
+        <label class="check-inline"><input type="checkbox" id="show-ws"> Show spaces and line breaks</label>
+      </div>
+      <ul class="notices" id="notices"></ul>
+      <dl class="summary">
+        <div><dt>Style</dt><dd id="sum-style"></dd></div>
+        <div><dt>Print sizes</dt><dd>8×10 in · 10×12 in</dd></div>
+        <div><dt>Characters</dt><dd id="sum-count"></dd></div>
+        <div><dt>Fingerprint starts</dt><dd class="mono" id="sum-start"></dd></div>
+        <div class="summary__wide"><dt>Fingerprint</dt><dd class="mono fp-groups" id="sum-fp"></dd></div>
+        <div class="summary__wide"><dt>Engine version</dt><dd class="mono" id="sum-engine">—</dd></div>
+      </dl>
+      <div class="callout callout--warn" role="note">
+        <p><strong>One character changes everything.</strong> A different letter, space, capital or line break makes a completely different picture and fingerprint. Check your message carefully.</p>
+      </div>
+      <label class="check-confirm"><input type="checkbox" id="confirm-ok"> I've checked it — this is exactly the message I want.</label>
+      <p class="msg-status is-info" id="confirm-reset" hidden>You changed your message or style, so please check and confirm again.</p>
+    </div>
+    <button type="button" class="btn btn--make" id="btn-make" disabled aria-describedby="make-reason">Write a message first</button>
+    <p class="hint hint--small" id="make-reason">Write a message and choose a style first.</p>
+  </div>
+</section>

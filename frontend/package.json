@@ -1,0 +1,13 @@
+{
+  "name": "thousand-words-frontend",
+  "private": true,
+  "type": "module",
+  "description": "Dev/test scripts only. No runtime or dev dependencies; Node is not needed to build or run the app.",
+  "scripts": {
+    "build": "python3 build.py",
+    "dev": "python3 dev/mock_server.py",
+    "test": "node --test tests/*.test.mjs && python3 -m unittest tests/test_build.py",
+    "test:e2e": "node --test tests/e2e/smoke.test.mjs",
+    "test:vectors": "node --test ../tests/js/*.test.mjs"
+  }
+}

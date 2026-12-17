@@ -1,0 +1,31 @@
+# Thousand Words: one-command local install (ADR-0006 D4, ADR-0007).
+#   docker compose up --build      then open http://localhost:7860
+# The port is published on 127.0.0.1 only: nothing outside this computer can reach the app (G10).
+name: thousand-words
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: infra/docker/Dockerfile
+    # Releases (owner publishes; G8): replace `build:` with the published image pinned by digest, e.g.
+    # image: ghcr.io/<owner>/<repo>:engine-<ENGINE_VERSION>@sha256:<digest>
+    image: thousand-words:local
+    # platform: linux/amd64     # only if OQ-8 resolves to "Apple Silicon runs amd64 under Rosetta"
+    ports:
+      - "127.0.0.1:7860:7860"
+    environment:
+      TW_MODE: local
+    volumes:
+      - tw-weights:/home/user/.cache/tw/weights
+      - ./output:/output
+    # Linux only, if your user id is not 1000 and ./output is not writable:
+    # user: "${UID}:${GID}"
+    init: true
+    stop_grace_period: 30s
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  tw-weights: {}

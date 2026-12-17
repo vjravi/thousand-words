@@ -37,6 +37,12 @@ Records all of the above + golden-image hashes. Immutable after release.
 - Docker Desktop on Apple Silicon runs the **arm64** image natively; forcing x86_64 via emulation is slow and
   must be tested for byte-equality before it is called canonical. Hence S-1 decides whether arm64 gets its own goldens.
 - Fix the container's thread count in the image (env vars), not from the host CPU count.
+- ADR-0006 D4: the thread count is a manifest field. The worker overwrites `OMP_NUM_THREADS` and related
+  variables in-process before importing torch, because HF Spaces inject their own `OMP_NUM_THREADS`.
+  Canonical identity = engine manifest + base image digest (engine fingerprint), so server/UI-only releases
+  don't change ENGINE_VERSION.
+- OQ-8 options (Rosetta amd64 vs native arm64 non-canonical) are listed in ADR-0006 D4. Only one image per
+  (message, style, engine) is ever "canonical".
 
 ## Preview → print pipeline (OQ-17)
 - `base = diffuse(render_key)` at the generator's native resolution — this IS the preview.

@@ -1,0 +1,990 @@
+{
+  "hash_scheme": "hp1",
+  "spec": "docs/architecture/hashing-spec.md (DRAFT, T-05 not yet frozen) + ADR-0006 D8 (OQ-11 trim set)",
+  "generator": "tests/vectors/generate_hp1.py (independent stdlib reference, owner: tester)",
+  "generator_python": "3.12",
+  "unicode_version": "15.0.0",
+  "max_code_points": 1000,
+  "trim_set": ["U+0009", "U+000A", "U+000B", "U+000C", "U+000D", "U+0020", "U+00A0", "U+FEFF"],
+  "error_codes": ["empty", "too_long", "surrogate"],
+  "error_precedence": ["surrogate", "empty", "too_long"],
+  "render_key_inputs": {"style_id": "color-field", "engine_version": "0.1.0-dev"},
+  "notes": ["input_codepoints are Unicode scalar values or lone surrogates; JS: String.fromCodePoint(...cps).", "No vector places a high surrogate directly before a low surrogate.", "seed_diffusion is a decimal STRING (uint64 exceeds JS Number precision); seed_diffusion_hex too.", "Error vectors have canonical_utf8_hex = message_hash = null.", "unicode_divergence_probes are informational: results differ between Unicode 15.0 and 16.0+."],
+  "vectors": [
+   {
+    "name": "ascii_hello_world",
+    "input_codepoints": [104, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100],
+    "input_note": "Plain ASCII.",
+    "canonical_utf8_hex": "68656c6c6f20776f726c64",
+    "canonical_codepoint_count": 11,
+    "message_hash": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
+    "error": null,
+    "style_id": "color-field",
+    "engine_version": "0.1.0-dev",
+    "render_key_hex": "12b8f6523162f3f799c1cee26a592ba19f3a075cee7c17b2d250abfade98e2fa",
+    "seed_diffusion": "11396927505917029259",
+    "seed_diffusion_hex": "9e2a052ee1102b8b",
+    "seed_params_hex": "15bba21247aba656fab8a8f82dd90508d8d0010c2377d867ab6f0bec59e7b70f"
+   },
+   {
+    "name": "ascii_single_char",
+    "input_codepoints": [97],
+    "input_note": "Shortest valid message: one code point.",
+    "canonical_utf8_hex": "61",
+    "canonical_codepoint_count": 1,
+    "message_hash": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+    "error": null
+   },
+   {
+    "name": "ascii_punctuation",
+    "input_codepoints": [73, 32, 108, 111, 118, 101, 32, 121, 111, 117, 33],
+    "input_note": "ASCII with punctuation; a guessable message (OQ-6).",
+    "canonical_utf8_hex": "49206c6f766520796f7521",
+    "canonical_codepoint_count": 11,
+    "message_hash": "c22fe0282c7b45b0926fb3e33efd375a5e195c4c838c96075e3877b2ac2b7911",
+    "error": null
+   },
+   {
+    "name": "case_preserved_upper",
+    "input_codepoints": [72, 69, 76, 76, 79, 32, 87, 79, 82, 76, 68],
+    "input_note": "Case is preserved: hash differs from ascii_hello_world.",
+    "canonical_utf8_hex": "48454c4c4f20574f524c44",
+    "canonical_codepoint_count": 11,
+    "message_hash": "787ec76dcafd20c1908eb0936a12f91edd105ab5cd7ecc2b1ae2032648345dff",
+    "error": null
+   },
+   {
+    "name": "case_preserved_mixed",
+    "input_codepoints": [72, 101, 108, 108, 111, 32, 87, 111, 114, 108, 100],
+    "input_note": "Mixed case; differs from both lower and upper.",
+    "canonical_utf8_hex": "48656c6c6f20576f726c64",
+    "canonical_codepoint_count": 11,
+    "message_hash": "a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e",
+    "error": null
+   },
+   {
+    "name": "inner_spaces_preserved",
+    "input_codepoints": [104, 101, 108, 108, 111, 32, 32, 32, 119, 111, 114, 108, 100],
+    "input_note": "Three inner spaces are kept.",
+    "canonical_utf8_hex": "68656c6c6f202020776f726c64",
+    "canonical_codepoint_count": 13,
+    "message_hash": "f06343efbbc9bcac096b71e819118b94deb6f1d8d351ce75ddac0c7d2d86ca18",
+    "error": null
+   },
+   {
+    "name": "inner_tab_and_newline_preserved",
+    "input_codepoints": [97, 9, 98, 10, 99],
+    "input_note": "Inner TAB and LF are kept.",
+    "canonical_utf8_hex": "6109620a63",
+    "canonical_codepoint_count": 5,
+    "message_hash": "6c956051557dd1d3c6b1e4f602f10b7030dcd5862f5727e7e67bfce3670b3852",
+    "error": null
+   },
+   {
+    "name": "ascii_nul_inside",
+    "input_codepoints": [97, 0, 98],
+    "input_note": "U+0000 inside: the spec does not reject control characters.",
+    "canonical_utf8_hex": "610062",
+    "canonical_codepoint_count": 3,
+    "message_hash": "59b271ae1bbcb1d31d41929817f4b16fb439eb4f31520b5ad1d5ce98920a7138",
+    "error": null
+   },
+   {
+    "name": "lf_two_lines",
+    "input_codepoints": [108, 105, 110, 101, 49, 10, 108, 105, 110, 101, 50],
+    "input_note": "Reference for the line-ending vectors.",
+    "canonical_utf8_hex": "6c696e65310a6c696e6532",
+    "canonical_codepoint_count": 11,
+    "message_hash": "683376e290829b482c2655745caffa7a1dccfa10afaa62dac2b42dd6c68d0f83",
+    "error": null
+   },
+   {
+    "name": "crlf_two_lines",
+    "input_codepoints": [108, 105, 110, 101, 49, 13, 10, 108, 105, 110, 101, 50],
+    "input_note": "CRLF -> LF; same hash as lf_two_lines.",
+    "canonical_utf8_hex": "6c696e65310a6c696e6532",
+    "canonical_codepoint_count": 11,
+    "message_hash": "683376e290829b482c2655745caffa7a1dccfa10afaa62dac2b42dd6c68d0f83",
+    "error": null
+   },
+   {
+    "name": "cr_two_lines",
+    "input_codepoints": [108, 105, 110, 101, 49, 13, 108, 105, 110, 101, 50],
+    "input_note": "Lone CR -> LF; same hash as lf_two_lines.",
+    "canonical_utf8_hex": "6c696e65310a6c696e6532",
+    "canonical_codepoint_count": 11,
+    "message_hash": "683376e290829b482c2655745caffa7a1dccfa10afaa62dac2b42dd6c68d0f83",
+    "error": null
+   },
+   {
+    "name": "mixed_line_endings",
+    "input_codepoints": [97, 13, 10, 98, 13, 99, 10, 100, 13, 13, 10, 101, 10, 13, 102],
+    "input_note": "CRLF, CR, LF, CR+CRLF (two LFs), LF+CR (two LFs) -> a\\nb\\nc\\nd\\n\\ne\\n\\nf.",
+    "canonical_utf8_hex": "610a620a630a640a0a650a0a66",
+    "canonical_codepoint_count": 13,
+    "message_hash": "5bb1e2dce9e17ebfc991376a5d399c2ab3aa04437fe471a1c82664f94030ada0",
+    "error": null
+   },
+   {
+    "name": "crlf_blank_lines_inside",
+    "input_codepoints": [97, 13, 10, 13, 10, 98],
+    "input_note": "Blank line inside is preserved as \\n\\n.",
+    "canonical_utf8_hex": "610a0a62",
+    "canonical_codepoint_count": 4,
+    "message_hash": "38022fd2b8dbc5cb3d2cee74e083edbf59e3d4e13d067ebcb5db633d4cff4d8c",
+    "error": null
+   },
+   {
+    "name": "line_endings_at_both_ends",
+    "input_codepoints": [13, 10, 13, 32, 32, 104, 101, 108, 108, 111, 13, 10, 32, 13],
+    "input_note": "Leading/trailing CR/LF/space are trimmed.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "nfc_e_acute_decomposed",
+    "input_codepoints": [67, 97, 102, 101, 769],
+    "input_note": "e + U+0301 composes to U+00E9.",
+    "canonical_utf8_hex": "436166c3a9",
+    "canonical_codepoint_count": 4,
+    "message_hash": "73473dcc12b763085904a5279d048c4d5b3b008c46f1f32443b99de04aa83a14",
+    "error": null,
+    "style_id": "color-field",
+    "engine_version": "0.1.0-dev",
+    "render_key_hex": "1927ab8866c0a8ea3be417ac689a67aa243f00625a8b66836d639741a3975238",
+    "seed_diffusion": "11395413991980620231",
+    "seed_diffusion_hex": "9e24a4a6748559c7",
+    "seed_params_hex": "e6efcc2d57a589cd76638492ad098ddfa7b68cc02e7d8a6c91ea0a9b790b6f15"
+   },
+   {
+    "name": "nfc_e_acute_precomposed",
+    "input_codepoints": [67, 97, 102, 233],
+    "input_note": "Already NFC; same hash as nfc_e_acute_decomposed.",
+    "canonical_utf8_hex": "436166c3a9",
+    "canonical_codepoint_count": 4,
+    "message_hash": "73473dcc12b763085904a5279d048c4d5b3b008c46f1f32443b99de04aa83a14",
+    "error": null
+   },
+   {
+    "name": "nfc_hangul_jamo",
+    "input_codepoints": [4370, 4449, 4523, 4352, 4462, 4520],
+    "input_note": "Conjoining jamo compose to U+D55C U+AD6D (Korean 'hangug').",
+    "canonical_utf8_hex": "ed959ceab5ad",
+    "canonical_codepoint_count": 2,
+    "message_hash": "1eb7da6d56d883ca1dd1a88b70ad635a0b26a9b767d500d31512e64dcdb2b7bb",
+    "error": null
+   },
+   {
+    "name": "nfc_hangul_precomposed",
+    "input_codepoints": [54620, 44397],
+    "input_note": "Same hash as nfc_hangul_jamo.",
+    "canonical_utf8_hex": "ed959ceab5ad",
+    "canonical_codepoint_count": 2,
+    "message_hash": "1eb7da6d56d883ca1dd1a88b70ad635a0b26a9b767d500d31512e64dcdb2b7bb",
+    "error": null
+   },
+   {
+    "name": "nfc_combining_reorder",
+    "input_codepoints": [97, 770, 803],
+    "input_note": "a + circumflex + dot below: canonical reordering then composition to U+1EAD.",
+    "canonical_utf8_hex": "e1baad",
+    "canonical_codepoint_count": 1,
+    "message_hash": "1389adea20a215df90f2cf4d351f9bd727f3015158a959bd6940895134a859ea",
+    "error": null
+   },
+   {
+    "name": "nfc_combining_order_swapped",
+    "input_codepoints": [97, 803, 770],
+    "input_note": "Other mark order; same hash as nfc_combining_reorder.",
+    "canonical_utf8_hex": "e1baad",
+    "canonical_codepoint_count": 1,
+    "message_hash": "1389adea20a215df90f2cf4d351f9bd727f3015158a959bd6940895134a859ea",
+    "error": null
+   },
+   {
+    "name": "nfc_vietnamese_decomposed",
+    "input_codepoints": [84, 105, 101, 770, 769, 110, 103, 32, 86, 105, 101, 803, 770, 116],
+    "input_note": "Stacked Vietnamese marks compose to U+1EBF and U+1EC7.",
+    "canonical_utf8_hex": "5469e1babf6e67205669e1bb8774",
+    "canonical_codepoint_count": 10,
+    "message_hash": "690829f87a103acd5eb5734b27b86ca2fc994ea6cabf6c18285130906fed8419",
+    "error": null
+   },
+   {
+    "name": "nfc_singletons",
+    "input_codepoints": [8491, 8486, 8490],
+    "input_note": "Angstrom, Ohm, Kelvin signs: NFC singleton mappings to U+00C5 U+03A9 U+004B.",
+    "canonical_utf8_hex": "c385cea94b",
+    "canonical_codepoint_count": 3,
+    "message_hash": "f7287503fef5a17a13b64397fc9f3f53fdb4594c3a8b30345d8d184805e2ce40",
+    "error": null
+   },
+   {
+    "name": "nfc_cjk_compat_ideograph",
+    "input_codepoints": [63744, 35912],
+    "input_note": "U+F900 is a CJK compatibility ideograph; NFC maps it to U+8C48, so both chars become U+8C48.",
+    "canonical_utf8_hex": "e8b188e8b188",
+    "canonical_codepoint_count": 2,
+    "message_hash": "e1c73d4f8f918d31882163e849ecd2553ec77761e015a0f2c2775903aa88dc3d",
+    "error": null
+   },
+   {
+    "name": "nfc_composition_exclusion_expands",
+    "input_codepoints": [2392],
+    "input_note": "U+0958 DEVANAGARI QA is composition-excluded: NFC yields 2 code points (U+0915 U+093C).",
+    "canonical_utf8_hex": "e0a495e0a4bc",
+    "canonical_codepoint_count": 2,
+    "message_hash": "615d7ded5160a3c326af1446286beca5beb402e22f91b4b32f07ea9e29ac61ad",
+    "error": null
+   },
+   {
+    "name": "nfc_kana_voiced_mark",
+    "input_codepoints": [12363, 12441, 12387, 12371, 12358],
+    "input_note": "ka + combining voiced mark U+3099 composes to U+304C ('gakkou').",
+    "canonical_utf8_hex": "e3818ce381a3e38193e38186",
+    "canonical_codepoint_count": 4,
+    "message_hash": "95ec5cbb2da56780fd569e0fa58220a802d1116ed923a069316d851dedd2fa2f",
+    "error": null
+   },
+   {
+    "name": "combining_mark_leading",
+    "input_codepoints": [769, 97, 98, 99],
+    "input_note": "A leading combining mark has no base and stays.",
+    "canonical_utf8_hex": "cc81616263",
+    "canonical_codepoint_count": 4,
+    "message_hash": "135085c1c596778dafc61765072d16bfc51f14fa54a72196442c2df36addb9dd",
+    "error": null
+   },
+   {
+    "name": "combining_mark_after_trimmed_space",
+    "input_codepoints": [32, 769, 120],
+    "input_note": "Space + U+0301 does not compose; the space is trimmed, leaving an orphan U+0301 at the start.",
+    "canonical_utf8_hex": "cc8178",
+    "canonical_codepoint_count": 2,
+    "message_hash": "2f9e1ecca62f443d014d82c29b10c86d34a1ecfa79e9285bc0a3e0fb29b731da",
+    "error": null
+   },
+   {
+    "name": "combining_mark_after_trailing_space",
+    "input_codepoints": [120, 32, 769],
+    "input_note": "The last code point is U+0301 (not in trim set), so the inner space stays.",
+    "canonical_utf8_hex": "7820cc81",
+    "canonical_codepoint_count": 3,
+    "message_hash": "81bb1e82044c0aa11a9e3da800bb20f282926482981b7da0ecc6e3e5493cd424",
+    "error": null
+   },
+   {
+    "name": "zalgo_many_marks",
+    "input_codepoints": [90, 849, 875, 835, 874, 770, 97, 784, 788, 838, 108, 790, 791, 103, 805, 111],
+    "input_note": "Many combining marks; NFC only reorders where ccc requires.",
+    "canonical_utf8_hex": "5acd91cdabcc93cdaacc8261cc90cc94cd866ccc96cc9767cca56f",
+    "canonical_codepoint_count": 16,
+    "message_hash": "efb9082760145388b58a29d1a6e792db2a9818b1752ab37b8364e41784788ae1",
+    "error": null
+   },
+   {
+    "name": "trim_tab_leading",
+    "input_codepoints": [9, 104, 101, 108, 108, 111],
+    "input_note": "U+0009 at start is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_tab_trailing",
+    "input_codepoints": [104, 101, 108, 108, 111, 9],
+    "input_note": "U+0009 at end is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_lf_leading",
+    "input_codepoints": [10, 104, 101, 108, 108, 111],
+    "input_note": "U+000A at start is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_lf_trailing",
+    "input_codepoints": [104, 101, 108, 108, 111, 10],
+    "input_note": "U+000A at end is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_vt_leading",
+    "input_codepoints": [11, 104, 101, 108, 108, 111],
+    "input_note": "U+000B at start is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_vt_trailing",
+    "input_codepoints": [104, 101, 108, 108, 111, 11],
+    "input_note": "U+000B at end is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_ff_leading",
+    "input_codepoints": [12, 104, 101, 108, 108, 111],
+    "input_note": "U+000C at start is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_ff_trailing",
+    "input_codepoints": [104, 101, 108, 108, 111, 12],
+    "input_note": "U+000C at end is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_cr_leading",
+    "input_codepoints": [13, 104, 101, 108, 108, 111],
+    "input_note": "U+000D at start is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_cr_trailing",
+    "input_codepoints": [104, 101, 108, 108, 111, 13],
+    "input_note": "U+000D at end is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_space_leading",
+    "input_codepoints": [32, 104, 101, 108, 108, 111],
+    "input_note": "U+0020 at start is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_space_trailing",
+    "input_codepoints": [104, 101, 108, 108, 111, 32],
+    "input_note": "U+0020 at end is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_nbsp_leading",
+    "input_codepoints": [160, 104, 101, 108, 108, 111],
+    "input_note": "U+00A0 at start is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_nbsp_trailing",
+    "input_codepoints": [104, 101, 108, 108, 111, 160],
+    "input_note": "U+00A0 at end is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_bom_leading",
+    "input_codepoints": [65279, 104, 101, 108, 108, 111],
+    "input_note": "U+FEFF at start is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_bom_trailing",
+    "input_codepoints": [104, 101, 108, 108, 111, 65279],
+    "input_note": "U+FEFF at end is trimmed; same hash as 'hello'.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_reference_hello",
+    "input_codepoints": [104, 101, 108, 108, 111],
+    "input_note": "Reference hash for all trim_* vectors.",
+    "canonical_utf8_hex": "68656c6c6f",
+    "canonical_codepoint_count": 5,
+    "message_hash": "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824",
+    "error": null
+   },
+   {
+    "name": "trim_all_eight_both_ends_inner_kept",
+    "input_codepoints": [9, 10, 11, 12, 13, 32, 160, 65279, 104, 101, 108, 108, 111, 32, 160, 119, 111, 114, 108, 100, 65279, 120, 65279, 160, 32, 13, 12, 11, 10, 9],
+    "input_note": "All 8 trim chars at both ends are removed; inner space, NBSP and BOM are kept.",
+    "canonical_utf8_hex": "68656c6c6f20c2a0776f726c64efbbbf78",
+    "canonical_codepoint_count": 14,
+    "message_hash": "782e9060d8da10386e81c017a95ad61a5aedd9ef5d19556e3b66ca6b6f7c7d4f",
+    "error": null
+   },
+   {
+    "name": "not_trimmed_em_space",
+    "input_codepoints": [8195, 104, 101, 108, 108, 111, 8195],
+    "input_note": "U+2003 at both ends is NOT in the trim set and stays (JS trim()/Python strip() differ here).",
+    "canonical_utf8_hex": "e2808368656c6c6fe28083",
+    "canonical_codepoint_count": 7,
+    "message_hash": "27f62dd24a3512129fb3473970f6d9e063a4f30ab9b7f54a0b7c29b42887d4a8",
+    "error": null
+   },
+   {
+    "name": "not_trimmed_ideographic_space",
+    "input_codepoints": [12288, 104, 101, 108, 108, 111, 12288],
+    "input_note": "U+3000 at both ends is NOT in the trim set and stays (JS trim()/Python strip() differ here).",
+    "canonical_utf8_hex": "e3808068656c6c6fe38080",
+    "canonical_codepoint_count": 7,
+    "message_hash": "a0773718979a416d6b085ce95233d35383ceee3af4747867e13d47a2d36f0b75",
+    "error": null
+   },
+   {
+    "name": "not_trimmed_zero_width_space",
+    "input_codepoints": [8203, 104, 101, 108, 108, 111, 8203],
+    "input_note": "U+200B at both ends is NOT in the trim set and stays (JS trim()/Python strip() differ here).",
+    "canonical_utf8_hex": "e2808b68656c6c6fe2808b",
+    "canonical_codepoint_count": 7,
+    "message_hash": "6e3e574d83219cf706b6b01046300f72d3f4339f103d377b87edae27b70822a4",
+    "error": null
+   },
+   {
+    "name": "not_trimmed_line_separator",
+    "input_codepoints": [8232, 104, 101, 108, 108, 111, 8232],
+    "input_note": "U+2028 at both ends is NOT in the trim set and stays (JS trim()/Python strip() differ here).",
+    "canonical_utf8_hex": "e280a868656c6c6fe280a8",
+    "canonical_codepoint_count": 7,
+    "message_hash": "e77fadb636345fd2bc32e51423e0345ba2a2922ebda2013c5791daaae495e817",
+    "error": null
+   },
+   {
+    "name": "not_trimmed_next_line",
+    "input_codepoints": [133, 104, 101, 108, 108, 111, 133],
+    "input_note": "U+0085 at both ends is NOT in the trim set and stays (JS trim()/Python strip() differ here).",
+    "canonical_utf8_hex": "c28568656c6c6fc285",
+    "canonical_codepoint_count": 7,
+    "message_hash": "3496c7c6f42b15b8a519c82c3a5e62189a5d838dc13dd6931bb42ba8800ce888",
+    "error": null
+   },
+   {
+    "name": "not_trimmed_ogham_space",
+    "input_codepoints": [5760, 104, 101, 108, 108, 111, 5760],
+    "input_note": "U+1680 at both ends is NOT in the trim set and stays (JS trim()/Python strip() differ here).",
+    "canonical_utf8_hex": "e19a8068656c6c6fe19a80",
+    "canonical_codepoint_count": 7,
+    "message_hash": "4c6b654ce06fa4f034e369553a3637b3e65cf091c4347fa685a94ac5ada51d66",
+    "error": null
+   },
+   {
+    "name": "not_trimmed_mongolian_vowel_separator",
+    "input_codepoints": [6158, 104, 101, 108, 108, 111, 6158],
+    "input_note": "U+180E at both ends is NOT in the trim set and stays (JS trim()/Python strip() differ here).",
+    "canonical_utf8_hex": "e1a08e68656c6c6fe1a08e",
+    "canonical_codepoint_count": 7,
+    "message_hash": "cc5e07cee56db3cb41b39a59aa4593a4411e4d93f25dfba090aa03dabadf72d9",
+    "error": null
+   },
+   {
+    "name": "not_trimmed_narrow_nbsp",
+    "input_codepoints": [8239, 104, 101, 108, 108, 111, 8239],
+    "input_note": "U+202F at both ends is NOT in the trim set and stays (JS trim()/Python strip() differ here).",
+    "canonical_utf8_hex": "e280af68656c6c6fe280af",
+    "canonical_codepoint_count": 7,
+    "message_hash": "4e386884a4bff48eee6a698c3b932419d54f92232230b853d0c7a39d568de6be",
+    "error": null
+   },
+   {
+    "name": "not_trimmed_en_quad_becomes_en_space",
+    "input_codepoints": [8192, 104, 105],
+    "input_note": "U+2000 EN QUAD is NFC-mapped to U+2002 EN SPACE, which is not trimmed.",
+    "canonical_utf8_hex": "e280826869",
+    "canonical_codepoint_count": 3,
+    "message_hash": "17e1cf6d4e13f53bb224bf7997ae3b3fb8edee15c71f00e8c5d89d859e94d331",
+    "error": null
+   },
+   {
+    "name": "zero_width_space_only",
+    "input_codepoints": [8203],
+    "input_note": "Only U+200B: not empty, it is a valid 1-code-point message.",
+    "canonical_utf8_hex": "e2808b",
+    "canonical_codepoint_count": 1,
+    "message_hash": "f4e48e664a603543865edc77bbc76dd1dd53dc9d0c30f651bbad7c8231091348",
+    "error": null
+   },
+   {
+    "name": "ideographic_space_only",
+    "input_codepoints": [12288],
+    "input_note": "Only U+3000: valid, not trimmed.",
+    "canonical_utf8_hex": "e38080",
+    "canonical_codepoint_count": 1,
+    "message_hash": "4d76d53623bce61648f75eea1d3190e13bad4be01ffe064659b445e443fb1db4",
+    "error": null
+   },
+   {
+    "name": "bom_in_middle",
+    "input_codepoints": [104, 101, 108, 108, 111, 65279, 119, 111, 114, 108, 100],
+    "input_note": "U+FEFF inside the message is kept.",
+    "canonical_utf8_hex": "68656c6c6fefbbbf776f726c64",
+    "canonical_codepoint_count": 11,
+    "message_hash": "c0b968bd081d41c08c5219773219943ea6bd81f5e96abad64fc709a6101643c0",
+    "error": null
+   },
+   {
+    "name": "bom_both_ends_and_middle",
+    "input_codepoints": [65279, 97, 65279, 98, 65279],
+    "input_note": "Outer BOMs trimmed, inner BOM kept.",
+    "canonical_utf8_hex": "61efbbbf62",
+    "canonical_codepoint_count": 3,
+    "message_hash": "47a12dcb64e9ad8dc2c0819464d72388679ea0da7811edea2acedaf2f13deda7",
+    "error": null
+   },
+   {
+    "name": "nbsp_inside_kept",
+    "input_codepoints": [97, 160, 98],
+    "input_note": "Inner NBSP is kept.",
+    "canonical_utf8_hex": "61c2a062",
+    "canonical_codepoint_count": 3,
+    "message_hash": "9507017c6d887511a5a6ac28ea7e3a438882576e1bd76fe3df27a336f49c263b",
+    "error": null
+   },
+   {
+    "name": "emoji_single",
+    "input_codepoints": [128512],
+    "input_note": "One astral emoji: 1 code point, 2 UTF-16 units, 4 UTF-8 bytes.",
+    "canonical_utf8_hex": "f09f9880",
+    "canonical_codepoint_count": 1,
+    "message_hash": "f0443a342c5ef54783a111b51ba56c938e474c32324d90c3a60c9c8e3a37e2d9",
+    "error": null
+   },
+   {
+    "name": "emoji_zwj_family",
+    "input_codepoints": [128104, 8205, 128105, 8205, 128103, 8205, 128102],
+    "input_note": "Family ZWJ sequence (7 code points).",
+    "canonical_utf8_hex": "f09f91a8e2808df09f91a9e2808df09f91a7e2808df09f91a6",
+    "canonical_codepoint_count": 7,
+    "message_hash": "32b7d42dae221e37043eef14ee3525ad7c3c081364c26eb3652709873ee78f15",
+    "error": null,
+    "style_id": "color-field",
+    "engine_version": "0.1.0-dev",
+    "render_key_hex": "79e69e68cd8794b3a80f8a4d3b0eee4ce5dd90f2e2f01a0a612bbbbb2ca3b53a",
+    "seed_diffusion": "10501380988949720899",
+    "seed_diffusion_hex": "91bc665ee9636f43",
+    "seed_params_hex": "59c63efc058585f3ba9476d41809437e885a8e81f45f29175cc0dd454075babe"
+   },
+   {
+    "name": "emoji_skin_tone",
+    "input_codepoints": [128077, 127997],
+    "input_note": "Thumbs up + medium skin tone modifier.",
+    "canonical_utf8_hex": "f09f918df09f8fbd",
+    "canonical_codepoint_count": 2,
+    "message_hash": "01a5f86b6044eee022d2ee109e38bd9d845e7a650fb9f4a413e60aeb858ecae4",
+    "error": null
+   },
+   {
+    "name": "emoji_zwj_with_skin_tone",
+    "input_codepoints": [129489, 127997, 8205, 128187],
+    "input_note": "Technologist, medium skin tone.",
+    "canonical_utf8_hex": "f09fa791f09f8fbde2808df09f92bb",
+    "canonical_codepoint_count": 4,
+    "message_hash": "879a55b1ef38cece93e45dd1d022e1fded6ade522dcdce459ddc09792b88b5f4",
+    "error": null
+   },
+   {
+    "name": "emoji_heart_with_vs16",
+    "input_codepoints": [10084, 65039],
+    "input_note": "Heart + VS16: VS16 is kept.",
+    "canonical_utf8_hex": "e29da4efb88f",
+    "canonical_codepoint_count": 2,
+    "message_hash": "16e81418a36c58995e00aeb9c261c9ef7fb739b37c72351f511dc3b3a89e5962",
+    "error": null
+   },
+   {
+    "name": "emoji_heart_without_vs16",
+    "input_codepoints": [10084],
+    "input_note": "Heart without VS16: hash differs from emoji_heart_with_vs16.",
+    "canonical_utf8_hex": "e29da4",
+    "canonical_codepoint_count": 1,
+    "message_hash": "cc13ee6f077aa44e84a51e060f23b74c9f4405d2589b42d9045a4706b6d4431e",
+    "error": null
+   },
+   {
+    "name": "emoji_keycap",
+    "input_codepoints": [49, 65039, 8419],
+    "input_note": "Keycap 1.",
+    "canonical_utf8_hex": "31efb88fe283a3",
+    "canonical_codepoint_count": 3,
+    "message_hash": "3a54154ed9521ac47fb973d028932325fa75f99fea9a0d50958bb32878f5cd0b",
+    "error": null
+   },
+   {
+    "name": "emoji_flags_regional_indicators",
+    "input_codepoints": [127465, 127466, 127471, 127477],
+    "input_note": "Flags DE + JP.",
+    "canonical_utf8_hex": "f09f87a9f09f87aaf09f87aff09f87b5",
+    "canonical_codepoint_count": 4,
+    "message_hash": "dd17ec5c8bf1b200e26abc53c6df497018dace6df7d54da784b9bbfc804413fb",
+    "error": null
+   },
+   {
+    "name": "emoji_flag_tag_sequence",
+    "input_codepoints": [127988, 917607, 917602, 917605, 917614, 917607, 917631],
+    "input_note": "Flag of England (tag sequence).",
+    "canonical_utf8_hex": "f09f8fb4f3a081a7f3a081a2f3a081a5f3a081aef3a081a7f3a081bf",
+    "canonical_codepoint_count": 7,
+    "message_hash": "bd2d545e285f20ff8733229e202619a921f7036b54657801a8e216502d7f8293",
+    "error": null
+   },
+   {
+    "name": "emoji_text_mixed",
+    "input_codepoints": [108, 111, 118, 101, 32, 128156, 32, 121, 111, 117],
+    "input_note": "Emoji between words.",
+    "canonical_utf8_hex": "6c6f766520f09f929c20796f75",
+    "canonical_codepoint_count": 10,
+    "message_hash": "20286e8ab706e072d9842346a51265c8533eef292d86bc03e5e173a6b5ab43dd",
+    "error": null
+   },
+   {
+    "name": "cjk_chinese",
+    "input_codepoints": [21315, 35328, 19975, 35821],
+    "input_note": "Chinese 'thousand words'.",
+    "canonical_utf8_hex": "e58d83e8a880e4b887e8afad",
+    "canonical_codepoint_count": 4,
+    "message_hash": "215a5a163886505a826432118e2281eec645d25f95de163d99d8dbc42ee9f662",
+    "error": null,
+    "style_id": "color-field",
+    "engine_version": "0.1.0-dev",
+    "render_key_hex": "803f7a005e820429468c10edd23885f2700cf7e59da51e05c59d0720c5bdaa93",
+    "seed_diffusion": "17019650903175424881",
+    "seed_diffusion_hex": "ec31f2528ced6b71",
+    "seed_params_hex": "51bab34a0d4013739fba7f47f6bc2ad7477143c58ae1380e304dba68768c17fe"
+   },
+   {
+    "name": "cjk_japanese_mixed",
+    "input_codepoints": [26085, 26412, 35486, 12398, 12486, 12461, 12473, 12488],
+    "input_note": "Japanese kanji + kana.",
+    "canonical_utf8_hex": "e697a5e69cace8aa9ee381aee38386e382ade382b9e38388",
+    "canonical_codepoint_count": 8,
+    "message_hash": "d4192d3b01dfa9f5b08388f13e5c7492e3cfdc5611bf8c77784dc97523f03efb",
+    "error": null
+   },
+   {
+    "name": "rtl_arabic",
+    "input_codepoints": [1605, 1585, 1581, 1576, 1575, 32, 1576, 1575, 1604, 1593, 1575, 1604, 1605],
+    "input_note": "Arabic 'hello world'; logical order is hashed, not display order.",
+    "canonical_utf8_hex": "d985d8b1d8add8a8d8a720d8a8d8a7d984d8b9d8a7d984d985",
+    "canonical_codepoint_count": 13,
+    "message_hash": "9262a0a791605071a500c1a15bef2d5efcc6c8f198567105e9ab364811377e9f",
+    "error": null,
+    "style_id": "color-field",
+    "engine_version": "0.1.0-dev",
+    "render_key_hex": "c0fff9025cd74727e45b3e93485e187ec48abbdbaad876fee5e56ef50677112b",
+    "seed_diffusion": "4544432081671333199",
+    "seed_diffusion_hex": "3f1110e69de8a54f",
+    "seed_params_hex": "d44f891b215296a91fa0c7ee16b22922868d8dcb22165f10d9edc841116fe078"
+   },
+   {
+    "name": "rtl_arabic_harakat",
+    "input_codepoints": [1605, 1615, 1581, 1614, 1605, 1617, 1614, 1583],
+    "input_note": "Arabic with harakat; shadda+fatha get canonically reordered by NFC.",
+    "canonical_utf8_hex": "d985d98fd8add98ed985d98ed991d8af",
+    "canonical_codepoint_count": 8,
+    "message_hash": "0f4bc3903b40b71eb36b1b3b99838bd2aafc358db6e8d1219bcfc7b738b49435",
+    "error": null
+   },
+   {
+    "name": "rtl_hebrew",
+    "input_codepoints": [1513, 1500, 1493, 1501],
+    "input_note": "Hebrew 'shalom', no points.",
+    "canonical_utf8_hex": "d7a9d79cd795d79d",
+    "canonical_codepoint_count": 4,
+    "message_hash": "b7ac0398ef74193ab738b21df0912329303df10d868c2bac37a84a59d12c0e2f",
+    "error": null
+   },
+   {
+    "name": "rtl_hebrew_niqqud_reorder",
+    "input_codepoints": [1513, 1464, 1473, 1500, 1493, 1465, 1501],
+    "input_note": "Hebrew with qamats before shin dot; NFC reorders by combining class.",
+    "canonical_utf8_hex": "d7a9d6b8d781d79cd795d6b9d79d",
+    "canonical_codepoint_count": 7,
+    "message_hash": "e1e7fe52c28a29e6247a5960f2942605e32ac92580e2170d03944646cdd29b0d",
+    "error": null
+   },
+   {
+    "name": "rtl_with_bidi_marks",
+    "input_codepoints": [8207, 97, 98, 99, 8206],
+    "input_note": "RLM/LRM at the ends are not trimmed.",
+    "canonical_utf8_hex": "e2808f616263e2808e",
+    "canonical_codepoint_count": 5,
+    "message_hash": "f4fd53f975c473f48f5e08caea57600b6e47192146e56ba6a4b6dfb5915d1186",
+    "error": null
+   },
+   {
+    "name": "mixed_ltr_rtl_digits",
+    "input_codepoints": [79, 114, 100, 101, 114, 32, 54, 54, 32, 1492, 1494, 1502, 1504, 1492, 32, 49, 50, 51],
+    "input_note": "Bidi mixed with digits.",
+    "canonical_utf8_hex": "4f7264657220363620d794d796d79ed7a0d79420313233",
+    "canonical_codepoint_count": 18,
+    "message_hash": "bc169001176895f5e4ce5a95b133c47c5e7d5bd691ffe4945741c3985c24cb90",
+    "error": null
+   },
+   {
+    "name": "max_code_point",
+    "input_codepoints": [120, 1114111],
+    "input_note": "U+10FFFF (noncharacter) is not rejected by the spec.",
+    "canonical_utf8_hex": "78f48fbfbf",
+    "canonical_codepoint_count": 2,
+    "message_hash": "c80cc1cd5e37ff760e2b32d15f1dd077f48f68079c4612fcb2f2f4d3eaf147f0",
+    "error": null
+   },
+   {
+    "name": "private_use",
+    "input_codepoints": [57344, 63743],
+    "input_note": "Private-use code points are kept.",
+    "canonical_utf8_hex": "ee8080efa3bf",
+    "canonical_codepoint_count": 2,
+    "message_hash": "0f86400a6747eeb1131174fa66636e769bca9c1a9354c7d0b0c8cdc9606a6b8e",
+    "error": null
+   },
+   {
+    "name": "bmp_noncharacter_fffe",
+    "input_codepoints": [97, 65534],
+    "input_note": "U+FFFE is not rejected by the spec.",
+    "canonical_utf8_hex": "61efbfbe",
+    "canonical_codepoint_count": 2,
+    "message_hash": "199c1b0abd3c1bf90e54021ba26d9b732a498ef323952fbc7715b1db08e65516",
+    "error": null
+   },
+   {
+    "name": "length_exactly_1000_ascii",
+    "input_codepoints": [97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97],
+    "input_note": "Exactly 1000 code points: valid.",
+    "canonical_utf8_hex": "61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+    "canonical_codepoint_count": 1000,
+    "message_hash": "41edece42d63e8d9bf515a9ba6932e1c20cbc9f5a5d134645adb5db1b9737ea3",
+    "error": null,
+    "style_id": "color-field",
+    "engine_version": "0.1.0-dev",
+    "render_key_hex": "714dfc685de08a88711f7e85f8fe00444b312c137b1dec43f928311bcc65bba9",
+    "seed_diffusion": "8151458511354413792",
+    "seed_diffusion_hex": "711fcc53ea9d42e0",
+    "seed_params_hex": "5d8cecdd095ea0bd329ff57ff95e7c4191ca617d5d475b24f21c8ac2f941b995"
+   },
+   {
+    "name": "length_1001_ascii",
+    "input_codepoints": [97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97],
+    "input_note": "1001 code points: too_long.",
+    "canonical_utf8_hex": null,
+    "canonical_codepoint_count": null,
+    "message_hash": null,
+    "error": "too_long"
+   },
+   {
+    "name": "length_1000_astral_emoji",
+    "input_codepoints": [128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512],
+    "input_note": "1000 code points but 2000 UTF-16 units: valid (JS .length would say 2000).",
+    "canonical_utf8_hex": "f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880f09f9880",
+    "canonical_codepoint_count": 1000,
+    "message_hash": "1de38ef75f6a7ffb2c39c1423cb0240c970ef9fd55dd91037bcf42582045435d",
+    "error": null
+   },
+   {
+    "name": "length_1001_astral_emoji",
+    "input_codepoints": [128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512, 128512],
+    "input_note": "1001 astral code points: too_long.",
+    "canonical_utf8_hex": null,
+    "canonical_codepoint_count": null,
+    "message_hash": null,
+    "error": "too_long"
+   },
+   {
+    "name": "length_2000_raw_1000_after_nfc",
+    "input_codepoints": [101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769],
+    "input_note": "2000 code points typed, 1000 after NFC composition: valid.",
+    "canonical_utf8_hex": "c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9c3a9",
+    "canonical_codepoint_count": 1000,
+    "message_hash": "75628d88c411e2c7a3e1cbb3f0eb5498e51455875142fedd62677987cdecf107",
+    "error": null
+   },
+   {
+    "name": "length_1001_after_nfc_composition",
+    "input_codepoints": [101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769, 101, 769],
+    "input_note": "1001 after NFC: too_long.",
+    "canonical_utf8_hex": null,
+    "canonical_codepoint_count": null,
+    "message_hash": null,
+    "error": "too_long"
+   },
+   {
+    "name": "length_1004_raw_1000_after_trim",
+    "input_codepoints": [32, 32, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 13, 10],
+    "input_note": "1004 typed, 1000 after trim: valid (limit applies to the canonical string).",
+    "canonical_utf8_hex": "61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+    "canonical_codepoint_count": 1000,
+    "message_hash": "41edece42d63e8d9bf515a9ba6932e1c20cbc9f5a5d134645adb5db1b9737ea3",
+    "error": null
+   },
+   {
+    "name": "length_1001_raw_1000_after_crlf",
+    "input_codepoints": [97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 13, 10, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97],
+    "input_note": "1001 typed, CRLF->LF gives 1000: valid.",
+    "canonical_utf8_hex": "61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161610a61616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+    "canonical_codepoint_count": 1000,
+    "message_hash": "7c3c55788751cd1088d63f47211bd647a5c550992ef4851dc4ab191dd3799f97",
+    "error": null
+   },
+   {
+    "name": "length_1000_raw_2000_after_nfc_expansion",
+    "input_codepoints": [2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392],
+    "input_note": "1000 typed, but NFC expands each U+0958 to 2 code points (2000): too_long.",
+    "canonical_utf8_hex": null,
+    "canonical_codepoint_count": null,
+    "message_hash": null,
+    "error": "too_long"
+   },
+   {
+    "name": "length_500_raw_1000_after_nfc_expansion",
+    "input_codepoints": [2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392, 2392],
+    "input_note": "500 typed, 1000 after NFC expansion: valid.",
+    "canonical_utf8_hex": "e0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bce0a495e0a4bc",
+    "canonical_codepoint_count": 1000,
+    "message_hash": "02ab348c6dc1b150cff31501e57344f2528b1f0133df84bfdcb89b8ed63476cb",
+    "error": null
+   },
+   {
+    "name": "empty_string",
+    "input_codepoints": [],
+    "input_note": "No input: empty.",
+    "canonical_utf8_hex": null,
+    "canonical_codepoint_count": null,
+    "message_hash": null,
+    "error": "empty"
+   },
+   {
+    "name": "whitespace_only_trim_set",
+    "input_codepoints": [32, 9, 13, 10, 160, 65279, 11, 12],
+    "input_note": "Only trim-set chars: empty.",
+    "canonical_utf8_hex": null,
+    "canonical_codepoint_count": null,
+    "message_hash": null,
+    "error": "empty"
+   },
+   {
+    "name": "crlf_only",
+    "input_codepoints": [13, 10, 13, 10],
+    "input_note": "Only line endings: empty.",
+    "canonical_utf8_hex": null,
+    "canonical_codepoint_count": null,
+    "message_hash": null,
+    "error": "empty"
+   },
+   {
+    "name": "surrogate_lone_high",
+    "input_codepoints": [55296],
+    "input_note": "Lone high surrogate: surrogate.",
+    "canonical_utf8_hex": null,
+    "canonical_codepoint_count": null,
+    "message_hash": null,
+    "error": "surrogate"
+   },
+   {
+    "name": "surrogate_lone_low_inside",
+    "input_codepoints": [97, 56320, 98],
+    "input_note": "Lone low surrogate inside: surrogate.",
+    "canonical_utf8_hex": null,
+    "canonical_codepoint_count": null,
+    "message_hash": null,
+    "error": "surrogate"
+   },
+   {
+    "name": "surrogate_high_at_end",
+    "input_codepoints": [97, 98, 99, 55357],
+    "input_note": "Truncated emoji (high surrogate at end): surrogate.",
+    "canonical_utf8_hex": null,
+    "canonical_codepoint_count": null,
+    "message_hash": null,
+    "error": "surrogate"
+   },
+   {
+    "name": "surrogate_reversed_pair",
+    "input_codepoints": [56832, 55357],
+    "input_note": "Low then high: two lone surrogates: surrogate.",
+    "canonical_utf8_hex": null,
+    "canonical_codepoint_count": null,
+    "message_hash": null,
+    "error": "surrogate"
+   },
+   {
+    "name": "surrogate_with_whitespace_only",
+    "input_codepoints": [32, 56319, 32],
+    "input_note": "surrogate wins over empty (precedence).",
+    "canonical_utf8_hex": null,
+    "canonical_codepoint_count": null,
+    "message_hash": null,
+    "error": "surrogate"
+   },
+   {
+    "name": "surrogate_with_too_long",
+    "input_codepoints": [97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 57343],
+    "input_note": "surrogate wins over too_long (precedence).",
+    "canonical_utf8_hex": null,
+    "canonical_codepoint_count": null,
+    "message_hash": null,
+    "error": "surrogate"
+   }
+  ],
+  "unicode_divergence_probes": [
+   {
+    "name": "tulu_tigalari_vowel_sign_aa_aa",
+    "input_codepoints": [70594, 70594],
+    "input_note": "Tulu-Tigalari (added in Unicode 16.0): U+113C2 U+113C2 composes to U+113C5 only in Unicode >= 16.",
+    "unicode_15": {"canonical_utf8_hex": "f0918f82f0918f82", "message_hash": "e77afb77a451c901ef474d9891b03440c14d9b953020f72a33b12c5d2b928f60"},
+    "unicode_16_plus": {"canonical_utf8_hex": "f0918f85", "message_hash": "8953bf4d5c87d78b5f3fc01d45cd762f41f82371f3b378fe9c4c6a2c3e2ee765"}
+   },
+   {
+    "name": "tulu_tigalari_ee_au_length",
+    "input_codepoints": [70594, 70584],
+    "input_note": "Tulu-Tigalari: U+113C2 U+113B8 composes to U+113C7 only in Unicode >= 16.",
+    "unicode_15": {"canonical_utf8_hex": "f0918f82f0918eb8", "message_hash": "dbc896d6afd7c95416ae43292851fde9c922a8a06ef475bd17ba207533a1cef2"},
+    "unicode_16_plus": {"canonical_utf8_hex": "f0918f87", "message_hash": "a02c5d62b73af166cec368372c15de77dd055b31cc2f24a9a5fe27908b54d2f3"}
+   },
+   {
+    "name": "gurung_khema_vowel_signs",
+    "input_codepoints": [90398, 90398],
+    "input_note": "Gurung Khema (Unicode 16.0): U+1611E U+1611E composes to U+16121 only in Unicode >= 16.",
+    "unicode_15": {"canonical_utf8_hex": "f096849ef096849e", "message_hash": "73bfa0b56b0621b78742b57a228ae7fc7fa0d8530218829cce9a24b0ea2c64b0"},
+    "unicode_16_plus": {"canonical_utf8_hex": "f09684a1", "message_hash": "3ba8fd14183bd43e32f4221bc2c3012e7a0b6b66144eaf00b26a0d285786d603"}
+   },
+   {
+    "name": "kirat_rai_vowel_signs",
+    "input_codepoints": [93539, 93543],
+    "input_note": "Kirat Rai (Unicode 16.0): U+16D63 U+16D67 composes to U+16D69 only in Unicode >= 16.",
+    "unicode_15": {"canonical_utf8_hex": "f096b5a3f096b5a7", "message_hash": "8e9dedf9802483b9d34fedd1189de3a8a7bec0915b57c45f0591fb1f6d2acd45"},
+    "unicode_16_plus": {"canonical_utf8_hex": "f096b5a9", "message_hash": "20dd39d99c6a69731641824d0f5092e812fc44c51d62e1cabd4c6699a93f3bea"}
+   }
+  ]
+}

@@ -1,0 +1,28 @@
+<!-- ======================= 03 PREVIEW ======================= -->
+<section id="preview" class="step step--preview reveal" aria-labelledby="preview-h" tabindex="-1">
+  <p class="step__n mono" aria-hidden="true">03</p>
+  <h2 id="preview-h"><span class="sr-only">Step 3: </span>Preview</h2>
+  <figure class="wall" id="preview-fig" aria-busy="false">
+    <div class="frame">
+      <div class="frame__art" id="preview-art">
+        <p class="frame__empty" id="preview-empty">Write a message and choose a style to see a preview.</p>
+        <div class="frame__loading" id="preview-loading" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <p id="preview-status">Making a quick preview… 0 s</p>
+          <p class="hint hint--small">Usually under 30 seconds.</p>
+        </div>
+        <img id="preview-img" alt="" hidden width="512" height="512">
+        <div class="frame__stale" id="preview-stale" hidden><p>Out of date — your message or style changed.</p></div>
+      </div>
+      <p class="frame__strip mono" id="preview-strip" aria-hidden="true"></p>
+    </div>
+    <figcaption class="hint" id="preview-cap">Low-resolution preview. The print file is sharper, but the same picture.</figcaption>
+  </figure>
+  <p class="hint" id="preview-queue" hidden></p>
+  <div class="row">
+    <button type="button" class="btn btn--accent" id="btn-preview" disabled aria-describedby="preview-reason">Make a preview</button>
+    <button type="button" class="btn btn--quiet" id="btn-preview-cancel" hidden>Cancel</button>
+  </div>
+  <p class="hint hint--small" id="preview-reason">Write a message and choose a style to see a preview.</p>
+  <div id="preview-error" class="callout callout--error" role="alert" tabindex="-1" hidden></div>
+</section>

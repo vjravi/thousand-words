@@ -1,0 +1,33 @@
+# Build context = repo root (infra/docker/Dockerfile). Keep it small and free of secrets/weights.
+.git
+.github
+.claude
+docs
+spikes
+tests
+output
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+**/.venv
+**/node_modules
+backend/tests
+engine/tests
+frontend/tests
+frontend/dist/static
+
+# secrets (G7)
+.env
+.env.*
+**/*.pem
+**/*.key
+
+# weights / large artifacts (G10)
+**/*.safetensors
+**/*.ckpt
+**/*.bin
+**/*.pth
+**/*.onnx
+models
+weights

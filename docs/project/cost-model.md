@@ -9,10 +9,10 @@ per-image cost.
 | GitHub repo, Issues, Discussions | $0 | Public repo |
 | GitHub Actions CI | $0 | Free for public repos on standard runners; golden tests run here |
 | GitHub Container Registry | $0 | Free for public images |
-| GitHub Pages demo site | $0 | Static: videos, gallery, hash calculator |
-| Demo videos | $0 | YouTube (unlisted/public) embedded, or small MP4/WebM in Pages (mind repo size) |
-| Live demo (HF Spaces free CPU, Docker) | $0 | Decided. Sleeps when idle; slow on 2 vCPU; verify current free-tier limits |
-| Custom domain (optional) | ~$1/mo (~$12/yr) | Pages works without one |
+| GitHub Pages demo site | — | Not used (owner decision 2026-12-16) |
+| Demo videos | $0 | YouTube (unlisted/public) embedded, or linked from the README (mind repo size for committed video) |
+| Live demo | — | Dropped for v1: HF Docker/Gradio Spaces on CPU need PRO ($9/mo); only static Spaces are free |
+| Custom domain (optional) | ~$1/mo (~$12/yr) | Not needed without a site |
 | **Total** | **$0 – $1 / month** | |
 
 ## Your one-off costs
@@ -32,8 +32,7 @@ or Open Collective. Links only; nothing to build or secure.
 
 ## Work per message (OQ-17)
 One diffusion render (preview/base) + one upscale (only if the user makes print files). Grid thumbnails are
-static files, so they cost nothing per user. On the free HF Space this keeps each request to roughly one
-preview render; S-1 measures whether that is ~30 s or several minutes on 2 vCPU.
+static files, so they cost nothing per user. This keeps each request to roughly one preview render; S-1 measures whether that is ~30 s or several minutes on 2 vCPU.
 
 ## To measure in spike S-1
 Render time and peak RAM on: a typical laptop CPU, a GitHub Actions runner (CI time limits), and the free
